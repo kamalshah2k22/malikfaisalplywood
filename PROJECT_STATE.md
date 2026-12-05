@@ -1,0 +1,94 @@
+# PROJECT_STATE — Malik Faisal Plywood Website
+
+_Last updated: 2026-12-05_
+
+## Current phase
+**Phases 1–13 built and checked locally.** The site can't go live until two outside dependencies are in place:
+1. **Business facts from the owner.** Everything listed under "Awaiting confirmation" shows a visible "To be confirmed" marker on the site.
+2. **A Supabase project.** Until it's connected, the site shows a clearly labelled *preview catalogue*, the inquiry form explains that online inquiries aren't connected yet, and the admin login shows setup instructions.
+
+## Scope (this phase)
+- Pages: **Home, Products** (overview → category → product detail), **About, Contact**.
+- Built: Send Inquiry form (writes to `inquiries`, shown in admin), floating WhatsApp button (hidden until the number is set), admin CMS for products, categories, inquiries and testimonials.
+- Deferred, not built or linked: Gallery, Downloads/PDF spec sheets, Blog, Dealer Locator, payments, cart, checkout, invoicing.
+
+## Confirmed facts
+- Business name: **Malik Faisal Plywood** (plywood manufacturer/supplier).
+
+## Awaiting confirmation from the business owner
+Where each item goes once confirmed:
+
+| # | Item | Where to put it | Status |
+|---|------|-----------------|--------|
+| 1 | Logo (SVG preferred) | `components/site/logo.tsx` (the current wordmark is temporary) | Pending |
+| 2 | Brand colours/fonts, or approval of the provisional palette | `app/globals.css` `@theme`, `app/layout.tsx` | Pending |
+| 3 | Phone | `lib/site.ts` → `phone` | Pending |
+| 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Pending |
+| 5 | Inquiry email | `lib/site.ts` → `email` | Pending |
+| 6 | Address, map embed/link, hours | `lib/site.ts` → `address`, `mapEmbedUrl`, `mapLink`, `hours` | Pending |
+| 7 | Real product categories | Admin → Categories (the seeded categories are provisional) | Pending |
+| 8 | Per-product grades, thicknesses, sizes, core/face, glue type, finishes, applications | Admin → Products | Pending |
+| 9 | Veneer species actually supplied | Admin → Products | Pending |
+| 10 | Certifications (real only) | `lib/content.ts` → `about.certifications` (section hidden while empty) | Pending |
+| 11 | Company story / founding facts | `lib/content.ts` → `about.story`, `about.facts` | Pending |
+| 12 | Vision, Mission, Values | `lib/content.ts` → `about.vision`, `about.mission`, `about.values` | Pending |
+| 13 | "Why choose us" differentiators | `lib/content.ts` → `home.whyChooseUs` | Pending |
+| 14 | Testimonials with permission | Admin → Testimonials (section hidden while none are published) | Pending |
+| 15 | Real product/factory photos | Admin → Products → Images (illustrative textures are shown until then) | Pending |
+| 16 | Inquiry email notifications wanted? | Not built (see "Unresolved") | Pending |
+| 17 | Domain; Supabase/Vercel/GitHub accounts | `.env.local` / Vercel env | Pending |
+| 18 | English only, or English + Urdu? | — | Pending |
+| 19 | Approval of draft copy | Hero headline/intro, the three inquiry steps, the grade guide (`lib/content.ts`), and category descriptions (general industry definitions) | Pending |
+
+## Decisions made
+- **Reference sites** (sadiqwood.com, patex.com.pk) were used only for structural patterns. No copy, claims, colours or content were taken.
+- **No fabricated content.** Unknown values are `null`/empty, and the UI shows a dashed "To be confirmed" marker or hides the section (testimonials, certifications, map, WhatsApp).
+- **No stock photography.** Product imagery falls back to procedural SVG wood-grain textures that are always labelled "Illustrative texture · photo pending". This avoids mismatched stock photos.
+- **Products page structure:** an overview with a sticky category index, plus a page per category (`/products/[category]`) and per product (`/products/[category]/[product]`). This is better for SEO and stays within the four-section navigation.
+- **Inquiry contact:** name and message are required, plus at least one of phone or email (many buyers prefer phone/WhatsApp). There's a honeypot field for spam.
+- **Admin access** = Supabase Auth sign-in **and** a row in `admin_users`. This is checked by the proxy (sign-in only, optimistic), by `requireAdmin()` in every admin page and Server Action, and by RLS in Postgres.
+- **Grade guide** (MR / BWR / BWP) is general buyer education, explicitly not a claim about stocked grades.
+
+## Design decisions
+- Palette (provisional): walnut `#3f2d20` / `#2b2018`, honey `#c98a3b` (text variant `#8a5a20` for AA contrast on cream), cream `#f8f4ec`, ink `#221b14`.
+- Type: Fraunces (headings, variable opsz) + Source Sans 3 (body), via `next/font`.
+- Signature motifs: a **ply-edge** graphic (laminated plies seen from the panel edge) used as section dividers, the **three-ply eyebrow rule**, and grain swatches per category (stable tone per slug).
+- Small radii (2–3px), hairline borders, no glassmorphism, gradients or floating decoration.
+- Each section is laid out for its content: a numbered catalogue index (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
+- Motion: entrance rise on the hero only, slow grain zoom on hover, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
+
+## Architecture
+- Next.js 16.5 App Router, TypeScript, Tailwind CSS 4, **Cache Components + Partial Prefetching** enabled.
+- `app/(site)/…` holds the public pages (shared header/footer/WhatsApp). `app/admin/login` is the login page, and `app/admin/(panel)/…` holds the gated admin (`instant = false`).
+- `lib/catalog.ts`: one `'use cache'` read of the whole public catalogue (tag `catalog`, `cacheLife('hours')`) feeds every page. Admin actions call `updateTag('catalog')` so changes show immediately. Testimonials use tag `testimonials`.
+- `lib/supabase/public.ts`: cookie-less anon client (safe inside `use cache`). `lib/supabase/server.ts`: cookie-bound client for admin only.
+- `proxy.ts` (Next 16's replacement for middleware) runs on `/admin/*` only: it refreshes the session and redirects signed-out visitors.
+- Dynamic routes use `generateStaticParams`, with a `__none__` placeholder param when the DB is empty (required by Cache Components).
+- `/contact?product=…` prefill is read inside `<Suspense>`, so the page shell stays static.
+- Product images: Supabase Storage bucket `product-images` (public read, admin write), served through `next/image`. The Server Action body limit is raised to 8 MB.
+
+## Database (`supabase/migrations/0001_initial_schema.sql`)
+- `admin_users`, `product_categories`, `products` (specs as JSONB `[{label,value}]`, `finish_options[]`, `applications[]`, `images[]`, `status` draft/published, `is_featured`), `testimonials` (unpublished by default), `inquiries` (status new/contacted/closed; DB check requires phone or email).
+- RLS on all tables. Public can read categories, published products and published testimonials, and can **insert** inquiries. Everything else is admin-only via `is_admin()`.
+- `supabase/seed.sql`: provisional categories only, no products.
+- Not created (deferred): dealers, blog_posts, orders, payments.
+
+## SEO
+- Per-page metadata and canonicals, title template, Open Graph (generated `opengraph-image`), `sitemap.xml` (excludes preview data), `robots.txt` (disallows `/admin`), admin `noindex`.
+- JSON-LD: Organization (layout), BreadcrumbList (all inner pages), CollectionPage/ItemList (category), Product (only for real data).
+- Redirects: `/home`, `/index` → `/`; `/product` → `/products`; `/about-us` → `/about`; `/contact-us`, `/inquiry` → `/contact`.
+- Security headers: nosniff, Referrer-Policy, X-Frame-Options SAMEORIGIN, Permissions-Policy.
+
+## QA status (2026-12-05, production build, Supabase not connected)
+- `next build` ✅, `eslint` ✅, `tsc --noEmit` ✅.
+- axe-core WCAG 2 A/AA: **0 violations** on all public pages + admin login at 1440px and 390px (after raising footer label contrast).
+- No horizontal overflow at 390px. The mobile menu works. No console errors.
+- The inquiry form submits and correctly reports "not connected" while Supabase is absent.
+- **Not yet tested (needs a Supabase project):** a real inquiry insert, admin sign-in, product CRUD, image upload, cache refresh after edits, RLS policies end-to-end.
+
+## Unresolved / next steps
+1. Create the Supabase project, run the migration and seed, set the env vars (see README), and create the first admin user.
+2. Run the "not yet tested" checks above against the real project.
+3. Replace placeholders as the owner confirms facts (table above), then delete or rename the provisional categories.
+4. Optional, owner to decide: email notification on new inquiry (e.g. Supabase Database Webhook or a Resend call in `app/actions/inquiry.ts`), and rate limiting beyond the honeypot.
+5. Deploy to Vercel. Set `NEXT_PUBLIC_SITE_URL` to the real domain.

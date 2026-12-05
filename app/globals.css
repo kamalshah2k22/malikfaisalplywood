@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/*
+ * Malik Faisal Plywood — design tokens (provisional palette, pending owner sign-off).
+ * Walnut = structure, Honey = action/emphasis, Cream = paper, Ink = text.
+ */
+@theme {
+  --color-ink: #221b14;
+  --color-walnut-950: #1a140f;
+  --color-walnut-900: #2b2018;
+  --color-walnut-800: #3f2d20;
+  --color-walnut-700: #4f3a2a;
+  --color-walnut-600: #6a4f39;
+  --color-honey-700: #8a5a20; /* honey text on cream (AA) */
+  --color-honey-600: #a86f2a;
+  --color-honey-500: #c98a3b;
+  --color-honey-400: #d9a15c;
+  --color-honey-200: #efd7b1;
+  --color-cream-50: #fbf8f2;
+  --color-cream-100: #f8f4ec;
+  --color-cream-200: #efe7d8;
+  --color-cream-300: #e2d6c1;
+  --color-sand-400: #c9b899;
+  --color-muted: #6b5b4a;
+  --color-success: #3f6b3a;
+  --color-danger: #9b2c1f;
+
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    color: var(--color-walnut-900);
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-honey-200);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-honey-600);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small-caps label with a three-ply rule — the site's recurring motif. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-honey-700);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 7px;
+    flex: none;
+    background: linear-gradient(
+      to bottom,
+      currentColor 0 1px,
+      transparent 1px 3px,
+      currentColor 3px 4px,
+      transparent 4px 6px,
+      currentColor 6px 7px
+    );
+    opacity: 0.85;
+  }
+  .eyebrow-light {
+    color: var(--color-honey-400);
+  }
+
+  .prose-wood p + p {
+    margin-top: 1em;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-cream-300);
+    background: var(--color-cream-50);
+    border-radius: var(--radius-xs);
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field:hover {
+    border-color: var(--color-sand-400);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-honey-600);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-honey-500) 22%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-walnut-800);
+    margin-bottom: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

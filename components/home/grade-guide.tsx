@@ -1,0 +1,64 @@
+import { gradeGuide } from "@/lib/content";
+import { Container, SectionHeading } from "@/components/ui/primitives";
+
+/**
+ * Buyer's guide to bonding grades. Content is a comparison, so it is laid out
+ * as one: three columns on a shared moisture-exposure scale.
+ */
+export function GradeGuide() {
+  return (
+    <section aria-labelledby="grade-title" className="bg-cream-200/70 py-20 sm:py-28">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="Buyer's guide"
+              title={<span id="grade-title">Choosing the right bonding grade</span>}
+              intro={
+                <p>
+                  The glue that bonds the plies decides how a panel copes with moisture. Matching the
+                  grade to the room saves money and avoids failures.
+                </p>
+              }
+            />
+            <p className="mt-6 text-sm text-muted">
+              General guidance only. Ask us which grades are available for each product.
+            </p>
+          </div>
+
+          <div className="grid gap-px overflow-hidden border border-cream-300 bg-cream-300 md:grid-cols-3">
+            {gradeGuide.map((g) => (
+              <article key={g.code} className="flex flex-col bg-cream-50 p-6">
+                <p className="font-serif text-4xl font-semibold text-walnut-800">{g.code}</p>
+                <h3 className="mt-1 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-honey-700">
+                  {g.name}
+                </h3>
+                <div className="mt-5" aria-label={`Moisture exposure: ${g.exposure} of 3`} role="img">
+                  <div className="flex gap-1">
+                    {[1, 2, 3].map((n) => (
+                      <span
+                        key={n}
+                        className={`h-1.5 flex-1 ${n <= g.exposure ? "bg-honey-500" : "bg-cream-300"}`}
+                      />
+                    ))}
+                  </div>
+                  <p className="mt-1.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted">Moisture exposure</p>
+                </div>
+                <dl className="mt-5 space-y-4 text-[0.95rem]">
+                  <div>
+                    <dt className="font-semibold text-walnut-900">Use it for</dt>
+                    <dd className="mt-1 text-muted">{g.use}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-walnut-900">Not for</dt>
+                    <dd className="mt-1 text-muted">{g.avoid}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
