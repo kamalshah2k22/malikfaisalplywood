@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </div>
 
           <section aria-labelledby="specs-title" className="mt-12">
-            <h2 id="specs-title" className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-honey-700">
+            <h2 id="specs-title" className="font-sans text-sm font-semibold text-honey-700">
               Specifications
             </h2>
             <div className="mt-4">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { categoryImages } from "@/lib/content";
 import { getCatalog } from "@/lib/catalog";
 import { ProductCard } from "@/components/catalog/product-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -58,8 +60,18 @@ export default async function ProductsPage() {
           {categories.map((c, ci) => (
             <section key={c.id} id={c.slug} aria-labelledby={`${c.slug}-title`} className="scroll-mt-28">
               <div className="relative overflow-hidden rounded-xs">
-                <GrainTexture tone={toneFor(c.slug)} seed={ci + 2} className="absolute inset-0 h-full w-full" />
-                <div className="absolute inset-0 bg-linear-to-r from-walnut-950/90 via-walnut-950/70 to-walnut-950/50" />
+                {categoryImages[c.slug] ? (
+                  <Image
+                    src={categoryImages[c.slug]}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 900px, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <GrainTexture tone={toneFor(c.slug)} seed={ci + 2} className="absolute inset-0 h-full w-full" />
+                )}
+                <div className="absolute inset-0 bg-linear-to-r from-walnut-950/95 via-walnut-950/80 to-walnut-950/45" />
                 <div className="relative flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
                   <div className="max-w-xl">
                     <h2 id={`${c.slug}-title`} className="text-[1.9rem] font-medium text-cream-50">

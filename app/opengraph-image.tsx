@@ -9,9 +9,9 @@ const plies = ["#e7cfa4", "#c49863", "#e7cfa4", "#c49863", "#e7cfa4", "#c49863",
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#2b2018" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#241810" }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 90px" }}>
-          <div style={{ display: "flex", fontSize: 26, letterSpacing: 8, color: "#d9a15c", textTransform: "uppercase" }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#e0b36c" }}>
             Plywood and hardware store, Islamabad
           </div>
           <div style={{ display: "flex", marginTop: 24, fontSize: 92, color: "#fbf8f2", fontFamily: "serif", lineHeight: 1.05 }}>

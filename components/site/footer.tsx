@@ -16,7 +16,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-ink text-cream-200">
+    <footer className="relative bg-walnut-950 text-cream-200">
       <PlyEdge plies={9} tone="walnut" className="block h-3 w-full opacity-90" />
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.4fr]">
         <div>
@@ -28,7 +28,7 @@ export async function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-honey-400">Pages</h2>
+          <h2 className="font-sans text-sm font-semibold text-honey-400">Pages</h2>
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
             {nav.map((n) => (
               <li key={n.href}>
@@ -41,7 +41,7 @@ export async function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-honey-400">Products</h2>
+          <h2 className="font-sans text-sm font-semibold text-honey-400">Products</h2>
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
             {categories.map((c) => (
               <li key={c.id}>
@@ -57,7 +57,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-honey-400">Contact</h2>
+          <h2 className="font-sans text-sm font-semibold text-honey-400">Contact</h2>
           <ContactList tone="dark" className="mt-4" compact />
         </div>
       </Container>
@@ -66,7 +66,7 @@ export async function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>Wood textures on this site are illustrations, not product photos.</p>
+          <p>The film and wood pictures on this site are 3D illustrations, not product or project photos.</p>
         </Container>
       </div>
     </footer>

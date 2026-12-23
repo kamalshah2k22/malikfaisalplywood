@@ -17,19 +17,21 @@ Before: live site, 23 December 2026, before any changes. After: the new build te
 
 | | Before (live) | After (local) |
 |---|---|---|
-| Score | 94 | 91 |
-| Largest content shown | 2.6 s | 3.2 s |
+| Score | 94 | 90 |
+| Largest content shown | 2.6 s | 3.4 s |
 | Layout shift | 0 | 0 |
 
-The home page now has a full-width hero image, which is the largest item to load. The score is still above the target of 90, but single runs ranged from 84 to 92. The film will not change the first paint, because it is requested only after the page has loaded. Measure again when the real film and photos are added.
+The three runs scored 89, 90 and 91, so the page sits right at the target of 90. The home page now has a full-width picture and a film, which the old page did not. The film is requested only after the page has loaded.
 
-## Hero film player, checked with a temporary clip
+## Hero film
 
-- The film is requested only after the page has loaded.
-- Phones request the small file, laptops the large one.
+An interim 3D film of a plywood model house is in place: 12 seconds, silent, looping.
+
+- File sizes: 1.8 to 2.7 MB on laptops, 0.8 to 0.9 MB on phones.
+- Phones get the small file, laptops the large one.
 - The pause and play button works.
 - Nothing is downloaded when reduced motion or data saver is on.
-- The text stays readable over a pure white film, which is the worst case.
+- Text contrast was measured over 6 moments of the film at 11 screen sizes, from 360x640 to 1920x1080. The lowest result was 6.5 for the heading and 8.2 for the text. The minimum is 3 for large headings and 4.5 for text.
 
 ## Not tested
 

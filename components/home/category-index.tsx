@@ -1,12 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CategoryWithProducts } from "@/lib/types";
+import { categoryImages } from "@/lib/content";
 import { Arrow, ButtonLink, Container, SectionHeading } from "@/components/ui/primitives";
 import { GrainTexture, toneFor } from "@/components/ui/grain";
 
-/**
- * Product range as a numbered index — reads like a catalogue contents page
- * rather than another card grid, with a grain swatch per category.
- */
+/** Product range as walnut cards. The picture fades into the card. */
 export function CategoryIndex({ categories }: { categories: CategoryWithProducts[] }) {
   return (
     <section aria-labelledby="range-title" className="py-20 sm:py-28">
@@ -22,47 +21,43 @@ export function CategoryIndex({ categories }: { categories: CategoryWithProducts
           </ButtonLink>
         </div>
 
-        <ol className="mt-12 border-t-2 border-walnut-800">
-          {categories.map((c, i) => (
-            <li key={c.id} className="border-b border-cream-300">
-              <Link
-                href={`/products/${c.slug}`}
-                className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-2 py-6 sm:grid-cols-[3.5rem_6rem_1fr_auto] sm:gap-x-8"
-              >
-                <span className="font-serif text-lg text-honey-700 tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="relative hidden h-16 overflow-hidden rounded-xs sm:block">
-                  <GrainTexture
-                    tone={toneFor(c.slug)}
-                    seed={i + 2}
-                    className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out-soft group-hover:scale-110"
-                  />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-serif text-2xl text-walnut-900 transition-colors group-hover:text-honey-700 sm:text-[1.75rem]">
-                    {c.name}
-                  </span>
-                  {c.description && (
-                    <span className="mt-1 line-clamp-2 block max-w-2xl text-[0.95rem] text-muted">
-                      {c.description}
-                    </span>
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((c, i) => {
+            const image = categoryImages[c.slug];
+            return (
+              <li key={c.id} className="group relative flex flex-col overflow-hidden rounded-xs bg-walnut-800">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <GrainTexture tone={toneFor(c.slug)} seed={i + 2} className="absolute inset-0 h-full w-full" />
                   )}
-                </span>
-                <span className="flex items-center gap-3 text-sm text-muted">
-                  {c.products.length > 0 && (
-                    <span className="hidden md:inline">
-                      {c.products.length} {c.products.length === 1 ? "product" : "products"}
-                    </span>
-                  )}
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cream-300 text-walnut-800 transition-colors group-hover:border-honey-600 group-hover:bg-honey-500 group-hover:text-walnut-950">
-                    <Arrow />
+                  <div className="absolute inset-x-0 -bottom-px h-2/5 bg-linear-to-t from-walnut-800 to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col px-6 pb-7 pt-3">
+                  <h3 className="text-[1.6rem] font-medium text-cream-50">
+                    <Link
+                      href={`/products/${c.slug}`}
+                      className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-honey-400"
+                    >
+                      {c.name}
+                    </Link>
+                  </h3>
+                  {c.description && <p className="mt-2 text-honey-200">{c.description}</p>}
+                  <span className="mt-auto pt-5 font-semibold text-honey-400">
+                    <span className="border-b border-honey-400 pb-0.5">Sizes and grades</span>
                   </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );

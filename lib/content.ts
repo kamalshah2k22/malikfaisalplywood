@@ -69,7 +69,7 @@ export const about = {
 
 /** Hero film. Add the files to public/video, then set `ready` to true. See docs/hero-video.md. */
 export const heroVideo = {
-  ready: false as boolean,
+  ready: true as boolean,
   desktop: { webm: "/video/hero-1080.webm", mp4: "/video/hero-1080.mp4" },
   mobile: { webm: "/video/hero-mobile.webm", mp4: "/video/hero-mobile.mp4" },
 };
@@ -170,6 +170,16 @@ export const categoryGuides: Record<string, { uses: string[]; tips: string[] }> 
     uses: ["Furniture and cabinet faces", "Doors", "Feature walls and panelling"],
     tips: ["Order enough for the whole job at once so the grain and colour match.", "Keep sheets out of direct sun until they are finished."],
   },
+};
+
+/** Close-ups of the 3D model house used in the hero film. Illustrations, not product photos. */
+export const categoryImages: Record<string, string> = {
+  "commercial-plywood": "/images/category-commercial.webp",
+  "shuttering-plywood": "/images/category-shuttering.webp",
+  "marine-plywood": "/images/category-marine.webp",
+  "flexible-plywood": "/images/category-flexible.webp",
+  "block-board": "/images/category-block-board.webp",
+  veneers: "/images/category-veneers.webp",
 };
 
 export const storageTips = [

@@ -1,5 +1,7 @@
 # Design options
 
+**Chosen by the owner on 23 December 2026: Option B, dark walnut.** It is now applied to the whole site.
+
 The picture in both is a drawn placeholder. The hero film will take its place. Both use the plywood-edge line as the signature detail, Fraunces for headings and Inter for text.
 
 ## Option A: Cream showroom

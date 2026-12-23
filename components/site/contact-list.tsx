@@ -46,7 +46,7 @@ export function ContactList({
         <div key={r.label} className={compact ? "" : "grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4"}>
           <dt
             className={cx(
-              "text-xs font-semibold uppercase tracking-[0.14em]",
+              "text-sm font-semibold",
               dark ? "text-cream-200/75" : "text-muted",
             )}
           >

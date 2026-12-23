@@ -30,7 +30,7 @@ export function GradeGuide() {
             {gradeGuide.map((g) => (
               <article key={g.code} className="flex flex-col bg-cream-50 p-6">
                 <p className="font-serif text-4xl font-semibold text-walnut-800">{g.code}</p>
-                <h3 className="mt-1 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-honey-700">
+                <h3 className="mt-1 font-sans text-sm font-semibold text-honey-700">
                   {g.name}
                 </h3>
                 <div className="mt-5" aria-label={`Moisture exposure: ${g.exposure} of 3`} role="img">
@@ -42,7 +42,7 @@ export function GradeGuide() {
                       />
                     ))}
                   </div>
-                  <p className="mt-1.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted">Moisture exposure</p>
+                  <p className="mt-1.5 text-sm text-muted">Moisture exposure</p>
                 </div>
                 <dl className="mt-5 space-y-4 text-[0.95rem]">
                   <div>

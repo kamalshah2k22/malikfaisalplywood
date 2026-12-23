@@ -27,7 +27,7 @@ Where each item goes once confirmed:
 | # | Item | Where to put it | Status |
 |---|------|-----------------|--------|
 | 1 | Logo (SVG preferred) | `components/site/logo.tsx` (the current wordmark is temporary) | Pending |
-| 2 | Brand colours/fonts, or approval of the provisional palette | `app/globals.css` `@theme`, `app/layout.tsx` | Pending |
+| 2 | Brand colours/fonts | `app/globals.css` `@theme`, `app/layout.tsx` | Done: Option B, dark walnut |
 | 3 | Phone | `lib/site.ts` → `phone` | Pending |
 | 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Done |
 | 5 | Inquiry email | `lib/site.ts` → `email` | Skipped for now |
@@ -56,12 +56,12 @@ Where each item goes once confirmed:
 - **Grade guide** (MR / BWR / BWP) is general buyer education, explicitly not a claim about stocked grades.
 
 ## Design decisions
-- Palette (provisional): walnut `#3f2d20` / `#2b2018`, honey `#c98a3b` (text variant `#8a5a20` for AA contrast on cream), cream `#f8f4ec`, ink `#221b14`.
-- Type: Fraunces (headings, variable opsz) + Source Sans 3 (body), via `next/font`.
-- Signature motifs: a **ply-edge** graphic (laminated plies seen from the panel edge) used as section dividers, the **three-ply eyebrow rule**, and grain swatches per category (stable tone per slug).
+- Palette (Option B, chosen by the owner 2026-12-23): walnut `#4a2f1c` for cards, `#1c130c` for the hero, `#241810` for the header; brass `#c9984f` buttons (text variant `#80551f` on cream, `#e0b36c` on walnut); cream `#f6f0e6`; ink `#221c16`.
+- Type: Fraunces (headings, variable opsz) + Inter (body), via `next/font`.
+- Signature motifs: a **ply-edge** graphic (laminated plies seen from the panel edge) used as section dividers, the **three-ply eyebrow rule**, and 3D close-ups per category (`categoryImages` in `lib/content.ts`), with grain textures as the fallback.
 - Small radii (2–3px), hairline borders, no glassmorphism, gradients or floating decoration.
-- Each section is laid out for its content: a numbered catalogue index (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
-- Motion: hero film once supplied (`heroVideo` in `lib/content.ts`), slow grain zoom on hover, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
+- Each section is laid out for its content: walnut picture cards (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
+- Motion: interim 3D hero film (`heroVideo` in `lib/content.ts`, source in `docs/hero-film/`), slow grain zoom on hover, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
 
 ## Architecture
 - Next.js 16.5 App Router, TypeScript, Tailwind CSS 4, **Cache Components + Partial Prefetching** enabled.

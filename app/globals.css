@@ -1,32 +1,40 @@
 @import "tailwindcss";
 
+/* Hero layouts. side: text beside the film. tablet: upright tablets, film above the text. Otherwise phone. */
+@custom-variant side {
+  @media (min-width: 80rem), (min-width: 48rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+@custom-variant tablet (@media (min-width: 48rem) and (max-width: 79.99rem) and (orientation: portrait));
+
 /*
- * Malik Faisal Plywood — design tokens (provisional palette, pending owner sign-off).
- * Walnut = structure, Honey = action/emphasis, Cream = paper, Ink = text.
+ * Malik Faisal Plywood design tokens: Option B, dark walnut (docs/design-options.md).
+ * Walnut = structure and cards, Honey = brass buttons and links, Cream = paper, Ink = text.
  */
 @theme {
-  --color-ink: #221b14;
-  --color-walnut-950: #1a140f;
-  --color-walnut-900: #2b2018;
-  --color-walnut-800: #3f2d20;
-  --color-walnut-700: #4f3a2a;
-  --color-walnut-600: #6a4f39;
-  --color-honey-700: #8a5a20; /* honey text on cream (AA) */
-  --color-honey-600: #a86f2a;
-  --color-honey-500: #c98a3b;
-  --color-honey-400: #d9a15c;
-  --color-honey-200: #efd7b1;
+  --color-ink: #221c16;
+  --color-walnut-950: #1c130c;
+  --color-walnut-900: #241810;
+  --color-walnut-800: #4a2f1c;
+  --color-walnut-700: #5c3c25;
+  --color-walnut-600: #7a5537;
+  --color-honey-700: #80551f; /* link and label text on cream */
+  --color-honey-600: #a8743f;
+  --color-honey-500: #c9984f;
+  --color-honey-400: #e0b36c;
+  --color-honey-200: #e6d3b3;
   --color-cream-50: #fbf8f2;
-  --color-cream-100: #f8f4ec;
-  --color-cream-200: #efe7d8;
-  --color-cream-300: #e2d6c1;
+  --color-cream-100: #f6f0e6;
+  --color-cream-200: #ede3d2;
+  --color-cream-300: #decfb7;
   --color-sand-400: #c9b899;
-  --color-muted: #6b5b4a;
+  --color-muted: #62503f;
   --color-success: #3f6b3a;
   --color-danger: #9b2c1f;
 
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-source-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-xs: 2px;
   --radius-sm: 3px;
@@ -45,7 +53,7 @@
     background-color: var(--color-cream-100);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.65;
     text-rendering: optimizeLegibility;
   }
@@ -56,7 +64,7 @@
   h4 {
     font-family: var(--font-serif);
     font-optical-sizing: auto;
-    color: var(--color-walnut-900);
+    color: var(--color-walnut-800);
     letter-spacing: -0.015em;
     line-height: 1.1;
     text-wrap: balance;
@@ -78,16 +86,14 @@
 }
 
 @layer components {
-  /* Small-caps label with a three-ply rule — the site's recurring motif. */
+  /* Section label with a three-ply rule, the site's recurring motif. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--color-honey-700);
   }
   .eyebrow::before {

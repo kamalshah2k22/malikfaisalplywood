@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { about } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink, Container } from "@/components/ui/primitives";
-import { GrainTexture, PlyEdge } from "@/components/ui/grain";
+import { PlyEdge } from "@/components/ui/grain";
 import { ContactList } from "@/components/site/contact-list";
 import { CtaBand } from "@/components/home/cta-band";
 
@@ -32,7 +33,9 @@ export default function AboutPage() {
       <section aria-labelledby="who-title" className="py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
           <div className="hidden lg:block" aria-hidden="true">
-            <GrainTexture tone="oak" seed={8} vertical className="block aspect-[4/3] w-full rounded-xs" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-t-xs">
+              <Image src="/images/hero-house.webp" alt="" fill sizes="(min-width: 1024px) 500px, 1px" className="object-cover object-[82%_50%]" />
+            </div>
             <PlyEdge plies={13} tone="oak" className="block h-6 w-full" />
           </div>
           <div>
@@ -65,7 +68,7 @@ export default function AboutPage() {
               <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden border border-cream-300 bg-cream-300 sm:grid-cols-3">
                 {about.facts.map((f) => (
                   <div key={f.label} className="bg-cream-50 p-5">
-                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{f.label}</dt>
+                    <dt className="text-sm font-semibold text-muted">{f.label}</dt>
                     <dd className="mt-1 font-serif text-2xl text-walnut-900">{f.value}</dd>
                   </div>
                 ))}

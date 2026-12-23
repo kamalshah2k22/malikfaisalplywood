@@ -3,6 +3,8 @@
 For: whoever makes the video, and the owner who approves it.
 Film: "From foundation to home". 12 seconds, silent, looping.
 
+**Status, 23 December 2026:** a free interim film is on the website now. It shows a 3D plywood model house being built (source in `docs/hero-film/`). This brief is for the realistic version that can replace it.
+
 ## 1. The idea
 
 A modern Pakistani house rises from bare ground to a finished, lit home. The materials the shop sells do the work: shuttering plywood shapes the concrete, then plywood, block board, flexible plywood and veneer become the kitchen, doors, wardrobes and walls. The last shot rests in a warm interior at golden hour.
@@ -124,8 +126,8 @@ Tool tips
 | `hero-1080.webm` | 1920x1080 | VP9 | Under 4 MB |
 | `hero-mobile.mp4` | 720x1280 | H.264 | Under 1.5 MB |
 | `hero-mobile.webm` | 720x1280 | VP9 | Under 1.5 MB |
-| `hero-poster.webp` | 1920x1080 | Still from shot 6 | Under 200 KB |
-| `hero-poster-mobile.webp` | 720x1280 | Still from shot 6 | Under 100 KB |
+| `hero-house.webp` | 1920x1080 | Still from shot 6 | Under 200 KB |
+| `hero-house-mobile.webp` | 720x1280 | Still from shot 6 | Under 100 KB |
 
 24 fps, no audio track. FFmpeg is free. Replace `master.mov` with your edited film:
 
@@ -141,8 +143,9 @@ If the picture looks blocky, shorten the film before raising the size.
 ## 10. Putting it on the website
 
 1. Put the four video files in `public/video/`.
-2. Replace the two poster files in `public/images/` (same names).
-3. In `lib/content.ts`, set `heroVideo.ready` to `true`.
+2. Save the two stills in `public/images/` under new names and update them in `components/home/hero.tsx` and `app/(site)/about/page.tsx`. New names stop visitors seeing an old saved copy. Give the videos new names too, in `lib/content.ts`.
+3. Check that `heroVideo.ready` in `lib/content.ts` is `true`.
+4. Update the picture note in `components/site/footer.tsx`.
 
 The website already handles the rest: the poster shows first, the video starts after the page has loaded, there is a pause button, and visitors with reduced motion or data saver see only the poster.
 

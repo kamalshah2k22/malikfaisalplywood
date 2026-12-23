@@ -19,7 +19,7 @@ export function Logo({ light = true }: { light?: boolean }) {
           Malik Faisal
         </span>{" "}
         <span
-          className={`mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-honey-400" : "text-honey-700"}`}
+          className={`mt-1 block text-[0.78rem] font-semibold ${light ? "text-honey-400" : "text-honey-700"}`}
         >
           Plywood &amp; Hardware
         </span>

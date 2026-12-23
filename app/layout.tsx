@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -10,8 +10,8 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -36,12 +36,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b2018",
+  themeColor: "#241810",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${sourceSans.variable} antialiased`}>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   );

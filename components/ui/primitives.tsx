@@ -23,10 +23,10 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-xs font-semibold tracking-[0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-out-soft active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-walnut-800 text-cream-50 hover:bg-walnut-900",
-  secondary: "bg-honey-500 text-walnut-950 hover:bg-honey-400",
+  primary: "bg-honey-500 text-ink hover:bg-honey-400",
+  secondary: "bg-honey-500 text-ink hover:bg-honey-400",
   ghost: "border border-walnut-800/25 text-walnut-800 hover:border-walnut-800 hover:bg-walnut-800/[0.04]",
-  onDark: "bg-honey-500 text-walnut-950 hover:bg-honey-400",
+  onDark: "bg-honey-500 text-ink hover:bg-honey-400",
   outlineLight: "border border-cream-50/35 text-cream-50 hover:border-cream-50 hover:bg-cream-50/[0.06]",
 };
 

@@ -57,7 +57,7 @@ export function HeroVideo() {
         onPlay={() => setPlaying(true)}
         onPlaying={() => setShown(true)}
         onPause={() => setPlaying(false)}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 max-md:h-[64svh] max-md:object-top tablet:h-[56.25vw] side:max-xl:object-[25%_50%] ${shown ? "opacity-100" : "opacity-0"}`}
       >
         <source src={files.webm} type="video/webm" />
         <source src={files.mp4} type="video/mp4" />

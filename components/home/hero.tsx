@@ -14,21 +14,20 @@ export function Hero() {
       <HeroVideo />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-t from-walnut-950 from-45% via-walnut-950/85 via-65% to-walnut-950/10 md:bg-linear-to-r md:from-walnut-950 md:from-25% md:via-walnut-950/85 md:via-50% md:to-walnut-950/5"
+        className="absolute inset-0 bg-linear-to-t from-walnut-950 from-50% via-walnut-950/80 via-58% to-transparent to-72% max-md:[@media(max-height:680px)]:from-59% max-md:[@media(max-height:680px)]:via-67% max-md:[@media(max-height:680px)]:to-80% side:bg-linear-to-r side:from-30% side:via-walnut-950/85 side:via-55% side:to-85% side:xl:from-20% side:xl:via-walnut-950/80 side:xl:via-42% side:xl:to-66%"
       />
-      <Container className="relative z-10 flex min-h-[calc(100svh-4.5rem)] items-end pb-14 pt-[30svh] md:min-h-[min(calc(100svh-4.5rem),46rem)] md:items-center md:py-20">
+      <Container className="relative z-10 flex min-h-[calc(100svh-4.5rem)] items-end pb-24 pt-[38svh] max-md:[@media(max-height:680px)]:pt-[28svh] tablet:min-h-0 tablet:pt-[52vw] side:min-h-[min(calc(100svh-4.5rem),46rem)] side:items-center side:pb-10 side:pt-10">
         <div className="max-w-xl">
-          <p className="eyebrow eyebrow-light">Plywood and hardware, Islamabad</p>
-          <h1 className="mt-5 text-[2.5rem] font-medium leading-[1.04] text-cream-50 sm:text-[3.4rem] lg:text-[4rem]">
+          <h1 className="text-[2.15rem] font-medium leading-[1.06] text-cream-50 sm:text-[3rem] xl:text-[3.5rem]">
             {home.heroTitle}
           </h1>
-          <p className="mt-6 max-w-lg text-lg text-cream-200/90">{home.heroIntro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/contact#inquiry" variant="onDark" size="lg">
-              Get a quotation <Arrow />
+          <p className="mt-5 max-w-md text-honey-200 md:mt-6 md:text-lg">{home.heroIntro}</p>
+          <div className="mt-7 flex flex-wrap gap-3 md:mt-8">
+            <ButtonLink href="/contact#inquiry" variant="onDark" size="lg" className="max-md:h-12 max-md:grow max-md:px-3 max-md:text-[0.95rem]">
+              Get a quotation <Arrow className="max-md:hidden" />
             </ButtonLink>
             {wa && (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg")}>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg", "max-md:h-12 max-md:grow max-md:px-3 max-md:text-[0.95rem]")}>
                 Chat on WhatsApp
               </a>
             )}
@@ -41,22 +40,22 @@ export function Hero() {
 }
 
 /**
- * PLACEHOLDER STILL: a drawn texture of stacked sheet edges, not a photograph.
- * Replace both files in public/images with a still from the film (docs/hero-video.md).
+ * Still from the end of the interim 3D film (a plywood model house, not a real project).
+ * Replace both files in public/images together with the film (docs/hero-video.md).
  */
 function HeroPoster() {
   const common = { alt: "", sizes: "100vw", loading: "eager" as const, fetchPriority: "high" as const };
-  const { props: desktop } = getImageProps({ ...common, src: "/images/hero-poster.webp", width: 1920, height: 1080 });
+  const { props: desktop } = getImageProps({ ...common, src: "/images/hero-house.webp", width: 1920, height: 1080 });
   const { props: mobile } = getImageProps({
     ...common,
-    src: "/images/hero-poster-mobile.webp",
+    src: "/images/hero-house-mobile.webp",
     width: 720,
     height: 1280,
   });
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
-      <img {...mobile} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img {...mobile} alt="" className="absolute inset-0 h-full w-full object-cover max-md:h-[64svh] max-md:object-top tablet:h-[56.25vw] side:max-xl:object-[25%_50%]" />
     </picture>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCatalog, getCategory, productHref } from "@/lib/catalog";
@@ -9,7 +10,7 @@ import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primi
 import { GrainTexture, toneFor } from "@/components/ui/grain";
 import { JsonLd } from "@/components/ui/json-ld";
 import { CtaBand } from "@/components/home/cta-band";
-import { categoryGuides, storageTips } from "@/lib/content";
+import { categoryGuides, categoryImages, storageTips } from "@/lib/content";
 import { absoluteUrl, whatsappHref } from "@/lib/site";
 
 const EMPTY = "__none__";
@@ -44,13 +45,18 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
   const quoteHref = `/contact?product=${encodeURIComponent(category.name)}#inquiry`;
   const wa = whatsappHref(`Hello, I would like to ask about ${category.name}.`);
   const guide = categoryGuides[category.slug];
+  const image = categoryImages[category.slug];
   const others = categories.filter((c) => c.id !== category.id);
 
   return (
     <>
       <header className="relative overflow-hidden bg-walnut-900">
-        <GrainTexture tone={toneFor(category.slug)} seed={4} className="absolute inset-0 h-full w-full opacity-70" />
-        <div className="absolute inset-0 bg-linear-to-t from-walnut-950/90 via-walnut-950/60 to-walnut-950/30" />
+        {image ? (
+          <Image src={image} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover" />
+        ) : (
+          <GrainTexture tone={toneFor(category.slug)} seed={4} className="absolute inset-0 h-full w-full opacity-70" />
+        )}
+        <div className="absolute inset-0 bg-linear-to-r from-walnut-950 via-walnut-950/85 via-45% to-walnut-950/10" />
         <Container className="relative py-14 sm:py-20">
           <Breadcrumbs
             light
