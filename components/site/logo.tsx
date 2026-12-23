@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
 
 /**
  * TEMPORARY wordmark. The real logo has not been supplied yet — replace this
@@ -7,7 +6,7 @@ import { site } from "@/lib/site";
  */
 export function Logo({ light = true }: { light?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label={`${site.name}, home`}>
+    <Link href="/" className="group flex items-center gap-3" aria-label="Malik Faisal Plywood & Hardware, home">
       <span aria-hidden="true" className="grid h-9 w-9 shrink-0 grid-rows-5 overflow-hidden rounded-xs">
         <span className="bg-honey-400" />
         <span className="bg-honey-600" />

@@ -9,6 +9,7 @@ import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primi
 import { GrainTexture, toneFor } from "@/components/ui/grain";
 import { JsonLd } from "@/components/ui/json-ld";
 import { CtaBand } from "@/components/home/cta-band";
+import { categoryGuides, storageTips } from "@/lib/content";
 import { absoluteUrl, whatsappHref } from "@/lib/site";
 
 const EMPTY = "__none__";
@@ -42,6 +43,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
 
   const quoteHref = `/contact?product=${encodeURIComponent(category.name)}#inquiry`;
   const wa = whatsappHref(`Hello, I would like to ask about ${category.name}.`);
+  const guide = categoryGuides[category.slug];
   const others = categories.filter((c) => c.id !== category.id);
 
   return (
@@ -68,7 +70,8 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
 
       <Container className="py-14 sm:py-20">
         {category.products.length === 0 ? (
-          <div className="max-w-2xl">
+          <div className="grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+          <div>
             <h2 className="text-2xl font-medium">Sizes and grades</h2>
             <p className="mt-3 text-muted">
               Stock changes, so we confirm the details for each order. Tell us the thickness, size and quantity you
@@ -87,6 +90,8 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
                 </a>
               )}
             </div>
+          </div>
+          {guide && <Guide uses={guide.uses} tips={[...guide.tips, ...storageTips]} />}
           </div>
         ) : (
           <ul className="space-y-8">
@@ -178,5 +183,29 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
         }}
       />
     </>
+  );
+}
+
+function Guide({ uses, tips }: { uses: string[]; tips: string[] }) {
+  return (
+    <div className="space-y-10">
+      {(
+        [
+          ["Where it is used", uses],
+          ["Care and storage", tips],
+        ] as const
+      ).map(([title, items]) => (
+        <section key={title}>
+          <h2 className="text-2xl font-medium">{title}</h2>
+          <ul className="mt-4 divide-y divide-cream-300 border-y border-cream-300">
+            {items.map((item) => (
+              <li key={item} className="py-3">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }

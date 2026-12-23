@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getCatalog, getFeaturedProducts } from "@/lib/catalog";
 import { Hero } from "@/components/home/hero";
+import { BuildHelper } from "@/components/home/build-helper";
+import { Faqs } from "@/components/home/faqs";
 import { CategoryIndex } from "@/components/home/category-index";
 import { GradeGuide } from "@/components/home/grade-guide";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
@@ -19,6 +21,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <BuildHelper categories={categories.map(({ slug, name }) => ({ slug, name }))} />
       <CategoryIndex categories={categories} />
 
       {featured.length > 0 && (
@@ -42,6 +45,7 @@ export default async function HomePage() {
       <GradeGuide />
       <WhyChooseUs />
       <Testimonials />
+      <Faqs />
       <CtaBand />
     </>
   );

@@ -10,11 +10,12 @@ const initial: InquiryState = { status: "idle" };
 
 export function InquiryForm({
   productOptions,
-  defaultProduct,
+  defaults,
   className,
 }: {
   productOptions: ProductOption[];
-  defaultProduct?: string;
+  /** Starting values, for example from a product page link. */
+  defaults?: Partial<Record<InquiryField, string>>;
   className?: string;
 }) {
   const [state, action, pending] = useActionState(submitInquiry, initial);
@@ -25,9 +26,9 @@ export function InquiryForm({
   }, [state]);
 
   const err = (f: InquiryField) => state.errors?.[f];
-  const val = (f: InquiryField) => state.values?.[f];
+  const val = (f: InquiryField) => state.values?.[f] ?? defaults?.[f];
   const known = new Set(productOptions.flatMap((g) => g.options));
-  const preset = val("product_interest") ?? defaultProduct ?? "";
+  const preset = val("product_interest") ?? "";
   const done = state.status === "ready" || state.status === "saved";
 
   return (

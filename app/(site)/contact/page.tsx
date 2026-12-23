@@ -113,7 +113,16 @@ async function PrefilledForm({
   searchParams: PageProps<"/contact">["searchParams"];
   productOptions: ProductOption[];
 }) {
-  const { product } = await searchParams;
-  const preset = typeof product === "string" ? product.slice(0, 200) : undefined;
-  return <InquiryForm className="mt-8" productOptions={productOptions} defaultProduct={preset} />;
+  const params = await searchParams;
+  const text = (key: string, max: number) => {
+    const v = params[key];
+    return typeof v === "string" ? v.slice(0, max) : undefined;
+  };
+  const grade = text("grade", 80);
+  const defaults = {
+    product_interest: text("product", 200),
+    use: text("use", 80),
+    message: grade ? `Suggested grade: ${grade}` : undefined,
+  };
+  return <InquiryForm className="mt-8" productOptions={productOptions} defaults={defaults} />;
 }

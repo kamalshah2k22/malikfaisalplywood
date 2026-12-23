@@ -1,6 +1,6 @@
 # PROJECT_STATE — Malik Faisal Plywood Website
 
-_Last updated: 2026-12-23. The redesign plan is in docs/diagnosis.md._
+_Last updated: 2026-12-23. The redesign plan is in docs/diagnosis.md, the film brief in docs/hero-video.md, design options in docs/design-options.md and test results in docs/results.md._
 
 ## Current phase
 **Phases 1–13 built and checked locally.** The site can't go live until two outside dependencies are in place:
@@ -61,7 +61,7 @@ Where each item goes once confirmed:
 - Signature motifs: a **ply-edge** graphic (laminated plies seen from the panel edge) used as section dividers, the **three-ply eyebrow rule**, and grain swatches per category (stable tone per slug).
 - Small radii (2–3px), hairline borders, no glassmorphism, gradients or floating decoration.
 - Each section is laid out for its content: a numbered catalogue index (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
-- Motion: entrance rise on the hero only, slow grain zoom on hover, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
+- Motion: hero film once supplied (`heroVideo` in `lib/content.ts`), slow grain zoom on hover, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
 
 ## Architecture
 - Next.js 16.5 App Router, TypeScript, Tailwind CSS 4, **Cache Components + Partial Prefetching** enabled.
@@ -83,7 +83,7 @@ Where each item goes once confirmed:
 - Per-page metadata and canonicals, title template, Open Graph (generated `opengraph-image`), `sitemap.xml` (all pages and categories), `robots.txt` (disallows `/admin`), admin `noindex`.
 - JSON-LD: HardwareStore (layout), BreadcrumbList (all inner pages), CollectionPage/ItemList (category), Product (only for real data).
 - Redirects: `/home`, `/index` → `/`; `/product` → `/products`; `/about-us` → `/about`; `/contact-us`, `/inquiry` → `/contact`.
-- Security headers: nosniff, Referrer-Policy, X-Frame-Options SAMEORIGIN, Permissions-Policy.
+- Security headers: Content-Security-Policy, nosniff, Referrer-Policy, X-Frame-Options DENY, Permissions-Policy.
 
 ## QA status (2026-12-05, production build, Supabase not connected)
 - `next build` ✅, `eslint` ✅, `tsc --noEmit` ✅.
