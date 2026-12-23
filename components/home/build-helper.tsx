@@ -34,7 +34,7 @@ export function BuildHelper({ categories }: { categories: { slug: string; name: 
   const query = new URLSearchParams({ product: pick.category.name, use: pick.use, grade: pick.grade });
 
   return (
-    <section aria-labelledby="helper-title" className="border-b border-cream-300 bg-cream-50 py-20 sm:py-24">
+    <section id="find-your-board" aria-labelledby="helper-title" className="border-b border-cream-300 bg-cream-50 py-20 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Find your board"

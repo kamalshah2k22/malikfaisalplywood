@@ -16,9 +16,11 @@ export type SiteConfig = {
   email: string | null;
   address: { lines: string[]; city: string; country: string } | null;
   hours: string | null;
-  /** Google Maps "Embed a map" src URL. */
+  /** Google Maps embed for the contact page. Needs no API key. */
   mapEmbedUrl: string | null;
   mapLink: string | null;
+  /** Opens Google Maps with a route to the store. */
+  directionsLink: string | null;
 };
 
 /**
@@ -34,6 +36,8 @@ function resolveSiteUrl() {
   return url.replace(/\/+$/, "");
 }
 
+const mapQuery = "Malik+Faisal+Plywood+%26+Hardware+Store+G-9+Islamabad";
+
 export const site: SiteConfig = {
   name: "Malik Faisal Plywood and Hardware Store",
   shortName: "Malik Faisal Plywood",
@@ -43,9 +47,10 @@ export const site: SiteConfig = {
   email: null, // skipped for now at the owner's request
   address: { lines: ["Shop 1, Block 94, I&T Centre", "G-9/1"], city: "Islamabad", country: "Pakistan" },
   hours: null, // TODO(owner): sources disagree
-  mapEmbedUrl: null,
-  mapLink:
-    "https://www.google.com/maps/search/?api=1&query=Malik+Faisal+Plywood+%26+Hardware+Store+G-9+Islamabad",
+  // This search opens the store's own Google listing. Check the pin again if the wording changes.
+  mapEmbedUrl: `https://www.google.com/maps?q=${mapQuery}&z=16&hl=en&output=embed`,
+  mapLink: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  directionsLink: `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`,
 };
 
 export const nav = [

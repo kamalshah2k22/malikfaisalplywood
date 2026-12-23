@@ -32,7 +32,7 @@ export function InquiryForm({
   const done = state.status === "ready" || state.status === "saved";
 
   return (
-    <form action={action} noValidate className={cx("relative space-y-5", className)}>
+    <form action={action} noValidate className={cx("relative space-y-8", className)}>
       <div
         ref={statusRef}
         tabIndex={-1}
@@ -56,7 +56,8 @@ export function InquiryForm({
         )}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <fieldset className="grid gap-5 sm:grid-cols-2">
+        <Legend>Your details</Legend>
         <Field id="name" label="Your name" error={err("name")} required>
           <input
             id="name"
@@ -82,7 +83,12 @@ export function InquiryForm({
             className="field"
           />
         </Field>
-        <Field id="product_interest" label="Product">
+        <Text id="city" label="City" className="sm:col-span-2" value={val("city")} autoComplete="address-level2" />
+      </fieldset>
+
+      <fieldset className="grid gap-5 sm:grid-cols-2">
+        <Legend divided>What you need</Legend>
+        <Field id="product_interest" label="Product" className="sm:col-span-2">
           <select
             key={preset}
             id="product_interest"
@@ -109,14 +115,11 @@ export function InquiryForm({
             )}
           </select>
         </Field>
-        <Text id="city" label="City" value={val("city")} autoComplete="address-level2" />
         <Text id="thickness" label="Thickness" value={val("thickness")} placeholder="For example 18 mm" />
         <Text id="size" label="Sheet size" value={val("size")} placeholder="For example 8 x 4 ft" />
         <Text id="quantity" label="Quantity" value={val("quantity")} placeholder="Number of sheets" />
         <Text id="use" label="Where will it be used?" value={val("use")} placeholder="For example kitchen cabinets" />
-      </div>
-
-      <Field id="message" label="Anything else" error={err("message")}>
+      <Field id="message" label="Anything else" error={err("message")} className="sm:col-span-2">
         <textarea
           id="message"
           name="message"
@@ -128,6 +131,7 @@ export function InquiryForm({
           className="field resize-y"
         />
       </Field>
+      </fieldset>
 
       {/* Spam trap, hidden from people and assistive tech. The name is meaningless so browsers do not autofill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -142,17 +146,28 @@ export function InquiryForm({
   );
 }
 
+function Legend({ divided, children }: { divided?: boolean; children: React.ReactNode }) {
+  return (
+    <legend
+      className={cx("mb-5 w-full font-serif text-xl font-medium text-walnut-800", divided && "border-t border-cream-300 pt-7")}
+    >
+      {children}
+    </legend>
+  );
+}
+
 function Text({
   id,
   label,
   value,
+  className,
   ...rest
-}: { id: InquiryField; label: string; value?: string } & Pick<
+}: { id: InquiryField; label: string; value?: string; className?: string } & Pick<
   React.ComponentProps<"input">,
   "placeholder" | "autoComplete"
 >) {
   return (
-    <Field id={id} label={label}>
+    <Field id={id} label={label} className={className}>
       <input id={id} name={id} maxLength={80} defaultValue={value} className="field" {...rest} />
     </Field>
   );
@@ -163,16 +178,18 @@ function Field({
   label,
   error,
   required,
+  className,
   children,
 }: {
   id: string;
   label: string;
   error?: string;
   required?: boolean;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={id} className="label">
         {label}
         {required && (

@@ -33,7 +33,7 @@ Where each item goes once confirmed:
 | 3 | Phone | `lib/site.ts` → `phone` | Pending |
 | 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Done |
 | 5 | Inquiry email | `lib/site.ts` → `email` | Skipped for now |
-| 6 | Address, map embed/link, hours | `lib/site.ts` → `address`, `mapEmbedUrl`, `mapLink`, `hours` | Pending |
+| 6 | Address, map embed/link, hours | `lib/site.ts` → `address`, `mapEmbedUrl`, `mapLink`, `hours` | Address and map are live. Hours pending. Google lists "Shop 1-3, Plot 95, Street 31", the site says "Shop 1, Block 94": owner to confirm which is right |
 | 7 | Real product categories | Admin → Categories (the seeded categories are provisional) | Pending |
 | 8 | Per-product grades, thicknesses, sizes, core/face, glue type, finishes, applications | Admin → Products | Pending |
 | 9 | Veneer species actually supplied | Admin → Products | Pending |

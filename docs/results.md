@@ -11,7 +11,7 @@ Before: live site, 23 December 2026, before any changes. After: the new build te
 | "To be confirmed" labels, Products page | 16 | 0 |
 | Automated accessibility problems | 0 | 0, with a stricter set of rules |
 | Content Security Policy | Missing | In place |
-| Automated browser tests | None | 19 |
+| Automated browser tests | None | 44 |
 
 ## Mobile speed, home page (Lighthouse, middle of 3 runs)
 

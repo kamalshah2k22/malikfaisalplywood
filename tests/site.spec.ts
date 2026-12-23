@@ -39,18 +39,22 @@ for (const width of [360, 390, 768, 1024, 1440]) {
   });
 }
 
-for (const width of [390, 1440]) {
-  test(`no accessibility violations at ${width}px`, async ({ browser }) => {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
-    const page = await context.newPage();
+test.describe("accessibility", () => {
+  test.describe.configure({ mode: "parallel" });
+  for (const width of [390, 1440]) {
     for (const path of pages) {
-      await page.goto(path);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations.map((v) => `${path}: ${v.id} ${v.nodes[0].target}`)).toEqual([]);
+      test(`no violations on ${path} at ${width}px`, async ({ browser }) => {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
+        const page = await context.newPage();
+        await page.goto(path);
+        // Google's own map is not ours to test.
+        const { violations } = await new AxeBuilder({ page }).exclude("iframe[src*='google.com/maps']").analyze();
+        expect(violations.map((v) => `${v.id} ${v.nodes[0].target}`)).toEqual([]);
+        await context.close();
+      });
     }
-    await context.close();
-  });
-}
+  }
+});
 
 test("internal links work", async ({ page, request }) => {
   const links = new Set<string>();
@@ -94,6 +98,14 @@ test("quotation form validates, then prepares a WhatsApp message", async ({ page
     expect(url.searchParams.get("text")).toContain(part);
   }
   await expect(page.locator("form [aria-live]")).toContainText("not sent yet");
+});
+
+test("contact page shows the store on a map with directions", async ({ page }) => {
+  await page.goto("/contact");
+  await page.getByRole("link", { name: "See the map" }).click();
+  await expect(page.locator("#visit")).toBeInViewport();
+  await expect(page.locator("#visit iframe")).toHaveAttribute("src", /google\.com\/maps\?q=Malik\+Faisal.*output=embed/);
+  await expect(page.getByRole("link", { name: "Get directions" })).toHaveAttribute("href", /maps\/dir\/.*Malik\+Faisal/);
 });
 
 test("building helper suggests a board and pre-fills the form", async ({ page }) => {
