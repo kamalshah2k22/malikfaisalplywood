@@ -34,7 +34,7 @@ export default async function ProductsPage() {
         </Container>
       </header>
 
-      <Container className="grid gap-12 py-14 lg:grid-cols-[15rem_1fr] lg:gap-16 lg:py-20">
+      <Container className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:py-20">
         {/* Category index — sticky on desktop, horizontal scroller on mobile */}
         <nav aria-label="Product categories" className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Categories</p>

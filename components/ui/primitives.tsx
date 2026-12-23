@@ -75,7 +75,7 @@ export function Pending({ children, className }: { children: ReactNode; classNam
         className,
       )}
     >
-      <span className="mr-1.5 font-semibold text-honey-700">To be confirmed:</span>
+      <span className="font-semibold text-honey-700">To be confirmed:</span>{" "}
       {children}
     </div>
   );

@@ -20,13 +20,15 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   const { category, product } = await params;
   const data = await getProduct(category, product);
   if (!data) return {};
-  const { product: p, category: c } = data;
+  const { product: p, category: c, isPlaceholder } = data;
   const description = p.summary ?? `${p.name} — ${c.name} from ${site.name}. Specifications, finishes and applications.`;
   return {
     title: `${p.name} — ${c.name}`,
     description,
     alternates: { canonical: productHref(c.slug, p.slug) },
-    openGraph: { title: p.name, description, images: p.images.slice(0, 1) },
+    // Sample listings stay out of search results until real products replace them.
+    ...(isPlaceholder ? { robots: { index: false, follow: true } } : {}),
+    openGraph: { title: p.name, description, images: p.images.length ? p.images.slice(0, 1) : ["/opengraph-image"] },
   };
 }
 

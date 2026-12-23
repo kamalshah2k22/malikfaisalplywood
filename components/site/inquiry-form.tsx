@@ -96,7 +96,7 @@ export function InquiryForm({
           id="product_interest"
           name="product_interest"
           defaultValue={preset}
-          className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><path d=%22M5 8l5 5 5-5%22 fill=%22none%22 stroke=%22%236b5b4a%22 stroke-width=%221.6%22/></svg>')] bg-[length:1.1rem] bg-[right_0.8rem_center] bg-no-repeat pr-10"
+          className="field field-select"
         >
           <option value="">Not sure yet / general inquiry</option>
           {preset && !known.has(preset) && <option value={preset}>{preset}</option>}

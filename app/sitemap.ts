@@ -12,9 +12,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.7 },
   ];
 
-  // Preview data is never submitted to search engines.
-  if (isPlaceholder) return pages;
-
   return [
     ...pages,
     ...categories.map((c) => ({
@@ -22,7 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    ...categories.flatMap((c) =>
+    // Sample listings are never submitted to search engines.
+    ...(isPlaceholder ? [] : categories).flatMap((c) =>
       c.products.map((p) => ({
         url: absoluteUrl(productHref(c.slug, p.slug)),
         changeFrequency: "monthly" as const,

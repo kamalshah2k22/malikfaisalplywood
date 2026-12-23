@@ -23,10 +23,23 @@ export type SiteConfig = {
   mapLink: string | null;
 };
 
+/**
+ * Public address of the site, used for canonical links, the sitemap, sharing
+ * images and structured data. NEXT_PUBLIC_SITE_URL wins; on Vercel the
+ * project's production domain is used when it is unset or left on localhost.
+ */
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const isLocal = !configured || /^https?:\/\/(localhost|127\.0\.0\.1)/.test(configured);
+  const url = isLocal && vercelDomain ? `https://${vercelDomain}` : configured || "http://localhost:3000";
+  return url.replace(/\/+$/, "");
+}
+
 export const site: SiteConfig = {
   name: "Malik Faisal Plywood",
   shortName: "Malik Faisal",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   whatsapp: null, // TODO(owner): confirm WhatsApp number
   phone: null, // TODO(owner): confirm phone number
   email: null, // TODO(owner): confirm inquiry email
