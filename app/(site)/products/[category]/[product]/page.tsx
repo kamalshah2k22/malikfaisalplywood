@@ -5,8 +5,7 @@ import { Gallery } from "@/components/catalog/gallery";
 import { SpecTable } from "@/components/catalog/spec-table";
 import { ProductCard } from "@/components/catalog/product-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Arrow, ButtonLink, Container, Pending, buttonClass } from "@/components/ui/primitives";
-import { PreviewNotice } from "@/components/ui/preview-notice";
+import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primitives";
 import { JsonLd } from "@/components/ui/json-ld";
 import { absoluteUrl, site, whatsappHref } from "@/lib/site";
 
@@ -20,14 +19,12 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   const { category, product } = await params;
   const data = await getProduct(category, product);
   if (!data) return {};
-  const { product: p, category: c, isPlaceholder } = data;
-  const description = p.summary ?? `${p.name} — ${c.name} from ${site.name}. Specifications, finishes and applications.`;
+  const { product: p, category: c } = data;
+  const description = p.summary ?? `${p.name}, ${c.name} from ${site.name}. Specifications, finishes and applications.`;
   return {
-    title: `${p.name} — ${c.name}`,
+    title: `${p.name}, ${c.name}`,
     description,
     alternates: { canonical: productHref(c.slug, p.slug) },
-    // Sample listings stay out of search results until real products replace them.
-    ...(isPlaceholder ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: p.name, description, images: p.images.length ? p.images.slice(0, 1) : ["/opengraph-image"] },
   };
 }
@@ -36,14 +33,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   const { category: categorySlug, product: productSlug } = await params;
   const data = await getProduct(categorySlug, productSlug);
   if (!data) notFound();
-  const { product: p, category: c, related, isPlaceholder } = data;
+  const { product: p, category: c, related } = data;
 
   const inquiryHref = `/contact?product=${encodeURIComponent(p.name)}#inquiry`;
   const wa = whatsappHref(`Hello, I'd like to ask about ${p.name} (${c.name}).`);
 
   return (
     <>
-      <PreviewNotice show={isPlaceholder} />
       <Container className="pt-8 sm:pt-10">
         <Breadcrumbs
           items={[
@@ -64,7 +60,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={inquiryHref} size="lg">
-              Ask for a quote <Arrow />
+              Get a quotation <Arrow />
             </ButtonLink>
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost", "lg")}>
@@ -95,7 +91,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 ))}
               </div>
             ) : (
-              <Pending className="mt-4">product description.</Pending>
+              <p className="mt-4 text-muted">Ask us for details of this product.</p>
             )}
           </div>
 
@@ -110,7 +106,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 ))}
               </ul>
             ) : (
-              <Pending className="mt-4">available grains and finishes.</Pending>
+              <p className="mt-4 text-muted">Ask for current availability.</p>
             )}
           </div>
 
@@ -126,7 +122,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 ))}
               </ul>
             ) : (
-              <Pending className="mt-4">typical applications.</Pending>
+              <p className="mt-4 text-muted">Tell us the job and we will advise.</p>
             )}
           </div>
         </Container>
@@ -143,7 +139,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         </Container>
       )}
 
-      {!isPlaceholder && (
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -165,7 +160,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             : {}),
         }}
       />
-      )}
     </>
   );
 }

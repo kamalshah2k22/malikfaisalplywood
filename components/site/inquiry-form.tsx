@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitInquiry, type InquiryField, type InquiryState } from "@/app/actions/inquiry";
-import { Button, cx } from "@/components/ui/primitives";
+import { Button, buttonClass, cx } from "@/components/ui/primitives";
 
 export type ProductOption = { group: string; options: string[] };
 
@@ -19,10 +19,8 @@ export function InquiryForm({
 }) {
   const [state, action, pending] = useActionState(submitInquiry, initial);
   const statusRef = useRef<HTMLDivElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.status === "success") formRef.current?.reset();
     if (state.status !== "idle") statusRef.current?.focus();
   }, [state]);
 
@@ -30,20 +28,31 @@ export function InquiryForm({
   const val = (f: InquiryField) => state.values?.[f];
   const known = new Set(productOptions.flatMap((g) => g.options));
   const preset = val("product_interest") ?? defaultProduct ?? "";
+  const done = state.status === "ready" || state.status === "saved";
 
   return (
-    <form ref={formRef} action={action} noValidate className={cx("space-y-5", className)}>
+    <form action={action} noValidate className={cx("relative space-y-5", className)}>
       <div
         ref={statusRef}
         tabIndex={-1}
         aria-live="polite"
         className={cx(
-          "outline-none",
-          state.status === "success" && "border-l-2 border-success bg-success/10 px-4 py-3 text-success",
+          "scroll-mt-28 outline-none",
+          done && "border-l-2 border-success bg-success/10 px-4 py-4 text-walnut-900",
           state.status === "error" && "border-l-2 border-danger bg-danger/5 px-4 py-3 text-danger",
         )}
       >
-        {state.status !== "idle" && state.message}
+        {state.status !== "idle" && <p>{state.message}</p>}
+        {done && state.whatsappUrl && (
+          <a
+            href={state.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClass("primary", "lg", "mt-4 w-full sm:w-auto")}
+          >
+            Open WhatsApp to send
+          </a>
+        )}
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -59,83 +68,92 @@ export function InquiryForm({
             className="field"
           />
         </Field>
-        <Field id="phone" label="Phone / WhatsApp" error={err("phone")}>
+        <Field id="phone" label="Phone or WhatsApp" error={err("phone")} required>
           <input
             id="phone"
             name="phone"
             type="tel"
             autoComplete="tel"
-            inputMode="tel"
+            required
             defaultValue={val("phone")}
             aria-invalid={!!err("phone")}
-            aria-describedby={err("phone") ? "phone-error" : "contact-hint"}
+            aria-describedby={err("phone") ? "phone-error" : undefined}
             className="field"
           />
         </Field>
+        <Field id="product_interest" label="Product">
+          <select
+            key={preset}
+            id="product_interest"
+            name="product_interest"
+            defaultValue={preset}
+            className="field field-select"
+          >
+            <option value="">Not sure yet</option>
+            {preset && !known.has(preset) && <option value={preset}>{preset}</option>}
+            {productOptions.map((g) =>
+              g.options.length === 1 && g.options[0] === g.group ? (
+                <option key={g.group} value={g.group}>
+                  {g.group}
+                </option>
+              ) : (
+                <optgroup key={g.group} label={g.group}>
+                  {g.options.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </optgroup>
+              ),
+            )}
+          </select>
+        </Field>
+        <Text id="city" label="City" value={val("city")} autoComplete="address-level2" />
+        <Text id="thickness" label="Thickness" value={val("thickness")} placeholder="For example 18 mm" />
+        <Text id="size" label="Sheet size" value={val("size")} placeholder="For example 8 x 4 ft" />
+        <Text id="quantity" label="Quantity" value={val("quantity")} placeholder="Number of sheets" />
+        <Text id="use" label="Where will it be used?" value={val("use")} placeholder="For example kitchen cabinets" />
       </div>
 
-      <Field id="email" label="Email" error={err("email")}>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          defaultValue={val("email")}
-          aria-invalid={!!err("email")}
-          aria-describedby={err("email") ? "email-error" : "contact-hint"}
-          className="field"
-        />
-      </Field>
-      <p id="contact-hint" className="-mt-3 text-sm text-muted">
-        Give us at least a phone number or an email so we can reply.
-      </p>
-
-      <Field id="product_interest" label="Product of interest">
-        <select
-          key={preset}
-          id="product_interest"
-          name="product_interest"
-          defaultValue={preset}
-          className="field field-select"
-        >
-          <option value="">Not sure yet / general inquiry</option>
-          {preset && !known.has(preset) && <option value={preset}>{preset}</option>}
-          {productOptions.map((g) => (
-            <optgroup key={g.group} label={g.group}>
-              {g.options.map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-      </Field>
-
-      <Field id="message" label="Your requirement" error={err("message")} required>
+      <Field id="message" label="Anything else" error={err("message")}>
         <textarea
           id="message"
           name="message"
-          rows={5}
-          required
+          rows={4}
+          maxLength={1000}
           defaultValue={val("message")}
-          placeholder="e.g. quantity, thickness, sheet size, where it will be used, delivery city"
           aria-invalid={!!err("message")}
           aria-describedby={err("message") ? "message-error" : undefined}
           className="field resize-y"
         />
       </Field>
 
-      {/* Honeypot — hidden from people and assistive tech */}
+      {/* Spam trap, hidden from people and assistive tech. The name is meaningless so browsers do not autofill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="company_website">Leave this empty</label>
-        <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="mfp_check">Leave this empty</label>
+        <input id="mfp_check" name="mfp_check" tabIndex={-1} autoComplete="off" />
       </div>
 
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
-        {pending ? "Sending…" : "Send inquiry"}
+        {pending ? "Preparing..." : "Prepare my request"}
       </Button>
     </form>
+  );
+}
+
+function Text({
+  id,
+  label,
+  value,
+  ...rest
+}: { id: InquiryField; label: string; value?: string } & Pick<
+  React.ComponentProps<"input">,
+  "placeholder" | "autoComplete"
+>) {
+  return (
+    <Field id={id} label={label}>
+      <input id={id} name={id} maxLength={80} defaultValue={value} className="field" {...rest} />
+    </Field>
   );
 }
 

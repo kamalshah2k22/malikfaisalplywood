@@ -16,19 +16,23 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Organization",
+          "@type": "HardwareStore",
           name: site.name,
           url: absoluteUrl("/"),
-          ...(site.phone || site.email
+          image: absoluteUrl("/opengraph-image"),
+          ...(site.phone || site.whatsapp ? { telephone: site.phone ?? `+${site.whatsapp}` } : {}),
+          ...(site.email ? { email: site.email } : {}),
+          ...(site.address
             ? {
-                contactPoint: {
-                  "@type": "ContactPoint",
-                  contactType: "sales",
-                  ...(site.phone ? { telephone: site.phone } : {}),
-                  ...(site.email ? { email: site.email } : {}),
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: site.address.lines.join(", "),
+                  addressLocality: site.address.city,
+                  addressCountry: "PK",
                 },
               }
             : {}),
+          ...(site.mapLink ? { hasMap: site.mapLink } : {}),
         }}
       />
     </>

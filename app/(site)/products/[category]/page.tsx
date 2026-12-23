@@ -5,14 +5,16 @@ import { getCatalog, getCategory, productHref } from "@/lib/catalog";
 import { ProductMedia } from "@/components/catalog/product-media";
 import { SpecTable } from "@/components/catalog/spec-table";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Arrow, ButtonLink, Container } from "@/components/ui/primitives";
+import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primitives";
 import { GrainTexture, toneFor } from "@/components/ui/grain";
-import { PreviewNotice } from "@/components/ui/preview-notice";
 import { JsonLd } from "@/components/ui/json-ld";
 import { CtaBand } from "@/components/home/cta-band";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, whatsappHref } from "@/lib/site";
 
 const EMPTY = "__none__";
+
+/** Shown until real specifications are added for a category; each reads "Ask for current availability". */
+const openSpecs = ["Thickness", "Sheet size", "Grade", "Glue type", "Finish"].map((label) => ({ label, value: "" }));
 
 export async function generateStaticParams() {
   const { categories } = await getCatalog();
@@ -28,21 +30,22 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
     title: category.name,
     description:
       category.description ??
-      `${category.name} from Malik Faisal Plywood — specifications, finishes and applications.`,
+      `${category.name} from Malik Faisal Plywood and Hardware Store, Islamabad.`,
     alternates: { canonical: `/products/${category.slug}` },
   };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/products/[category]">) {
   const { category: slug } = await params;
-  const { category, categories, isPlaceholder } = await getCategory(slug);
+  const { category, categories } = await getCategory(slug);
   if (!category) notFound();
 
+  const quoteHref = `/contact?product=${encodeURIComponent(category.name)}#inquiry`;
+  const wa = whatsappHref(`Hello, I would like to ask about ${category.name}.`);
   const others = categories.filter((c) => c.id !== category.id);
 
   return (
     <>
-      <PreviewNotice show={isPlaceholder} />
       <header className="relative overflow-hidden bg-walnut-900">
         <GrainTexture tone={toneFor(category.slug)} seed={4} className="absolute inset-0 h-full w-full opacity-70" />
         <div className="absolute inset-0 bg-linear-to-t from-walnut-950/90 via-walnut-950/60 to-walnut-950/30" />
@@ -60,23 +63,30 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           {category.description && (
             <p className="mt-5 max-w-2xl text-lg text-cream-100/85">{category.description}</p>
           )}
-          <p className="mt-6 text-sm text-cream-200/60">
-            {category.products.length} {category.products.length === 1 ? "product" : "products"} listed
-          </p>
         </Container>
       </header>
 
       <Container className="py-14 sm:py-20">
         {category.products.length === 0 ? (
-          <div className="max-w-2xl border border-dashed border-sand-400 p-8">
-            <h2 className="text-2xl font-medium">Listings coming soon</h2>
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-medium">Sizes and grades</h2>
             <p className="mt-3 text-muted">
-              Detailed listings for {category.name.toLowerCase()} are being prepared. Send us your requirement and
-              we&apos;ll confirm what&apos;s available.
+              Stock changes, so we confirm the details for each order. Tell us the thickness, size and quantity you
+              need.
             </p>
-            <ButtonLink href="/contact#inquiry" className="mt-6">
-              Ask about {category.name.toLowerCase()} <Arrow />
-            </ButtonLink>
+            <div className="mt-6">
+              <SpecTable rows={openSpecs} caption={`${category.name} specifications`} />
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={quoteHref} size="lg">
+                Get a quotation <Arrow />
+              </ButtonLink>
+              {wa && (
+                <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost", "lg")}>
+                  Ask on WhatsApp
+                </a>
+              )}
+            </div>
           </div>
         ) : (
           <ul className="space-y-8">
@@ -112,7 +122,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
                         variant="ghost"
                         size="md"
                       >
-                        Ask for a quote
+                        Get a quotation
                       </ButtonLink>
                     </div>
                   </div>
@@ -152,15 +162,19 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           name: category.name,
           url: absoluteUrl(`/products/${category.slug}`),
           ...(category.description ? { description: category.description } : {}),
-          mainEntity: {
-            "@type": "ItemList",
-            itemListElement: category.products.map((p, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              url: absoluteUrl(productHref(category.slug, p.slug)),
-              name: p.name,
-            })),
-          },
+          ...(category.products.length
+            ? {
+                mainEntity: {
+                  "@type": "ItemList",
+                  itemListElement: category.products.map((p, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    url: absoluteUrl(productHref(category.slug, p.slug)),
+                    name: p.name,
+                  })),
+                },
+              }
+            : {}),
         }}
       />
     </>

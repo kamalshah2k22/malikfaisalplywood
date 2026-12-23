@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createPublicClient } from "./supabase/public";
-import { placeholderCategories, placeholderProducts } from "./placeholder-catalog";
+import { placeholderCategories } from "./placeholder-catalog";
 import type {
   Category,
   CategoryWithProducts,
@@ -15,11 +15,7 @@ import type {
 export const CATALOG_TAG = "catalog";
 export const TESTIMONIALS_TAG = "testimonials";
 
-export type Catalog = {
-  categories: CategoryWithProducts[];
-  /** True when showing preview data because Supabase isn't connected yet. */
-  isPlaceholder: boolean;
-};
+export type Catalog = { categories: CategoryWithProducts[] };
 
 const PRODUCT_COLUMNS =
   "id, category_id, name, slug, summary, description, specifications, finish_options, applications, images, is_featured, status, sort_order";
@@ -60,7 +56,7 @@ export async function getCatalog(): Promise<Catalog> {
   cacheLife("hours");
 
   if (!isSupabaseConfigured) {
-    return { categories: group(placeholderCategories, placeholderProducts), isPlaceholder: true };
+    return { categories: group(placeholderCategories, []) };
   }
 
   const supabase = createPublicClient();
@@ -80,23 +76,22 @@ export async function getCatalog(): Promise<Catalog> {
 
   if (cats.error || prods.error) {
     console.error("[catalog] Supabase read failed", cats.error ?? prods.error);
-    return { categories: [], isPlaceholder: false };
+    return { categories: [] };
   }
 
   return {
     categories: group(cats.data as Category[], (prods.data ?? []).map(normalizeProduct)),
-    isPlaceholder: false,
   };
 }
 
 export async function getCategory(slug: string) {
-  const { categories, isPlaceholder } = await getCatalog();
+  const { categories } = await getCatalog();
   const category = categories.find((c) => c.slug === slug) ?? null;
-  return { category, categories, isPlaceholder };
+  return { category, categories };
 }
 
 export async function getProduct(categorySlug: string, productSlug: string) {
-  const { categories, isPlaceholder } = await getCatalog();
+  const { categories } = await getCatalog();
   const category = categories.find((c) => c.slug === categorySlug);
   const product = category?.products.find((p) => p.slug === productSlug);
   if (!category || !product) return null;
@@ -104,7 +99,6 @@ export async function getProduct(categorySlug: string, productSlug: string) {
     product,
     category,
     related: category.products.filter((p) => p.id !== product.id).slice(0, 3),
-    isPlaceholder,
   };
 }
 

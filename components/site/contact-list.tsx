@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { site, telHref, whatsappHref } from "@/lib/site";
-import { cx, PendingInline } from "@/components/ui/primitives";
+import { site, telHref, whatsappDisplay, whatsappHref } from "@/lib/site";
+import { cx } from "@/components/ui/primitives";
 
 type Row = { label: string; value: ReactNode | null; href?: string | null; external?: boolean };
 
-/** Contact details from lib/site.ts. Unconfirmed values show a "To be confirmed" marker. */
+/** Contact details from lib/site.ts. Values that are not set are left out. */
 export function ContactList({
   tone = "light",
   compact,
@@ -33,7 +33,7 @@ export function ContactList({
       external: true,
     },
     { label: "Phone", value: site.phone, href: telHref() },
-    { label: "WhatsApp", value: site.whatsapp ? `+${site.whatsapp}` : null, href: whatsappHref(), external: true },
+    { label: "WhatsApp", value: whatsappDisplay(), href: whatsappHref(), external: true },
     { label: "Email", value: site.email, href: site.email ? `mailto:${site.email}` : null },
     ...(compact ? [] : [{ label: "Hours", value: site.hours } as Row]),
   ];
@@ -42,7 +42,7 @@ export function ContactList({
 
   return (
     <dl className={cx("space-y-4 text-[0.95rem]", className)}>
-      {rows.map((r) => (
+      {rows.filter((r) => r.value != null).map((r) => (
         <div key={r.label} className={compact ? "" : "grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4"}>
           <dt
             className={cx(
@@ -53,9 +53,7 @@ export function ContactList({
             {r.label}
           </dt>
           <dd className={cx(compact && "mt-0.5", dark ? "text-cream-100" : "text-walnut-900")}>
-            {r.value == null ? (
-              <PendingInline onDark={dark} />
-            ) : r.href ? (
+            {r.href ? (
               <a
                 href={r.href}
                 {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

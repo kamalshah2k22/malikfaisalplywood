@@ -17,17 +17,17 @@ const sourceSans = Source_Sans_3({
 });
 
 const description =
-  "Malik Faisal Plywood manufactures and supplies plywood and engineered wood panels. Browse product categories and send an inquiry for grades, sizes and pricing.";
+  "Malik Faisal Plywood and Hardware Store manufactures and supplies plywood and engineered wood panels in G-9, Islamabad. Ask for a quotation on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Plywood Manufacturer & Supplier`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}, Islamabad`, template: `%s | ${site.shortName}` },
   description,
   applicationName: site.name,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — Plywood Manufacturer & Supplier`,
+    title: `${site.name}, Islamabad`,
     description,
     locale: "en",
   },

@@ -20,9 +20,9 @@ export function Logo({ light = true }: { light?: boolean }) {
           Malik Faisal
         </span>{" "}
         <span
-          className={`mt-1 block text-[0.66rem] font-semibold uppercase tracking-[0.32em] ${light ? "text-honey-400" : "text-honey-700"}`}
+          className={`mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-honey-400" : "text-honey-700"}`}
         >
-          Plywood
+          Plywood &amp; Hardware
         </span>
       </span>
     </Link>

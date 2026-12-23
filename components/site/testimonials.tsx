@@ -43,7 +43,7 @@ function Attribution({ name, company }: { name: string | null; company: string |
   return (
     <figcaption className="mt-5 text-sm text-muted">
       {name && <span className="font-semibold text-walnut-800">{name}</span>}
-      {name && company && <span aria-hidden="true"> · </span>}
+      {name && company && ", "}
       {company}
     </figcaption>
   );

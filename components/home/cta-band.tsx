@@ -5,7 +5,7 @@ import { PlyEdge } from "@/components/ui/grain";
 
 /** Closing conversion band: how an inquiry works, then the two ways to start one. */
 export function CtaBand({ showSteps = true }: { showSteps?: boolean }) {
-  const wa = whatsappHref("Hello Malik Faisal Plywood, I would like a quotation.");
+  const wa = whatsappHref("Hello, I found you on your website. I would like a quotation.");
   return (
     <section aria-labelledby="cta-title" className="relative bg-walnut-800 text-cream-100">
       <PlyEdge plies={7} tone="oak" className="block h-2.5 w-full" />
@@ -28,11 +28,11 @@ export function CtaBand({ showSteps = true }: { showSteps?: boolean }) {
           </div>
           <div className={showSteps ? "mt-8 flex flex-wrap gap-3" : "mt-8 flex shrink-0 flex-wrap gap-3 lg:mt-0"}>
             <ButtonLink href="/contact#inquiry" variant="onDark" size="lg">
-              Send an inquiry <Arrow />
+              Get a quotation <Arrow />
             </ButtonLink>
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg")}>
-                WhatsApp us
+                Chat on WhatsApp
               </a>
             )}
           </div>

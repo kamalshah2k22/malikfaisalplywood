@@ -1,19 +1,14 @@
 import { home } from "@/lib/content";
-import { Container, Pending, SectionHeading } from "@/components/ui/primitives";
+import { Container, SectionHeading } from "@/components/ui/primitives";
 
-/** Trust section. Only confirmed differentiators; otherwise a visible placeholder. */
+/** Trust section. Confirmed differentiators only; hidden while there are none. */
 export function WhyChooseUs() {
   const items = home.whyChooseUs;
+  if (items.length === 0) return null;
   return (
     <section aria-labelledby="why-title" className="py-20 sm:py-28">
       <Container>
         <SectionHeading eyebrow="Why Malik Faisal" title={<span id="why-title">Why buyers choose us</span>} />
-        {items.length === 0 ? (
-          <Pending className="mt-10 max-w-2xl">
-            the business&apos;s real strengths — for example own manufacturing, pressing capacity, quality
-            checks, stock availability or delivery coverage. Only confirmed points will be shown here.
-          </Pending>
-        ) : (
           <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item, i) => (
               <li key={item.title} className="border-t border-walnut-800 pt-5">
@@ -25,7 +20,6 @@ export function WhyChooseUs() {
               </li>
             ))}
           </ul>
-        )}
       </Container>
     </section>
   );

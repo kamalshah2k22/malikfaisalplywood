@@ -3,7 +3,7 @@ import { getCatalog, productHref } from "@/lib/catalog";
 import { absoluteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { categories, isPlaceholder } = await getCatalog();
+  const { categories } = await getCatalog();
 
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
@@ -19,8 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    // Sample listings are never submitted to search engines.
-    ...(isPlaceholder ? [] : categories).flatMap((c) =>
+    ...categories.flatMap((c) =>
       c.products.map((p) => ({
         url: absoluteUrl(productHref(c.slug, p.slug)),
         changeFrequency: "monthly" as const,

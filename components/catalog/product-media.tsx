@@ -45,7 +45,7 @@ export function ProductMedia({
           />
           {showLabel && (
             <span className="absolute bottom-2 left-2 rounded-xs bg-walnut-950/70 px-2 py-0.5 text-[0.68rem] font-medium tracking-wide text-cream-100">
-              Illustrative texture · photo pending
+              Illustration, not a product photo
             </span>
           )}
         </>

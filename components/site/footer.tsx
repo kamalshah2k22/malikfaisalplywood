@@ -22,8 +22,8 @@ export async function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-[0.95rem] text-cream-200/70">
-            Plywood and engineered wood panels — ask us for the right grade and thickness for your
-            project.
+            Plywood, engineered wood panels and hardware. Ask us for the right grade and thickness for
+            your project.
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export async function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>Product photography shown as textures is illustrative until real photos are supplied.</p>
+          <p>Wood textures on this site are illustrations, not product photos.</p>
         </Container>
       </div>
     </footer>

@@ -1,11 +1,11 @@
 # PROJECT_STATE — Malik Faisal Plywood Website
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-23. The redesign plan is in docs/diagnosis.md._
 
 ## Current phase
 **Phases 1–13 built and checked locally.** The site can't go live until two outside dependencies are in place:
-1. **Business facts from the owner.** Everything listed under "Awaiting confirmation" shows a visible "To be confirmed" marker on the site.
-2. **A Supabase project.** Until it's connected, the site shows a clearly labelled *preview catalogue*, the inquiry form explains that online inquiries aren't connected yet, and the admin login shows setup instructions.
+1. **Business facts from the owner.** Anything unconfirmed is hidden, or reads "Ask for current availability".
+2. **A Supabase project.** Until it's connected, the site shows six categories without products, the quotation form hands over to WhatsApp, and the admin login shows setup instructions.
 
 ## Scope (this phase)
 - Pages: **Home, Products** (overview → category → product detail), **About, Contact**.
@@ -13,7 +13,13 @@ _Last updated: 2026-12-05_
 - Deferred, not built or linked: Gallery, Downloads/PDF spec sheets, Blog, Dealer Locator, payments, cart, checkout, invoicing.
 
 ## Confirmed facts
-- Business name: **Malik Faisal Plywood** (plywood manufacturer/supplier).
+- Business name: **Malik Faisal Plywood and Hardware Store** (owner, 2026-12-23).
+- It both manufactures and supplies (owner, 2026-12-23).
+- WhatsApp: 0313 5577597 (owner, 2026-12-23).
+- Address: Shop 1, Block 94, I&T Centre, G-9/1, Islamabad (owner, 2026-12-23).
+
+## Published but not yet confirmed by the owner
+- The six product categories.
 
 ## Awaiting confirmation from the business owner
 Where each item goes once confirmed:
@@ -23,8 +29,8 @@ Where each item goes once confirmed:
 | 1 | Logo (SVG preferred) | `components/site/logo.tsx` (the current wordmark is temporary) | Pending |
 | 2 | Brand colours/fonts, or approval of the provisional palette | `app/globals.css` `@theme`, `app/layout.tsx` | Pending |
 | 3 | Phone | `lib/site.ts` → `phone` | Pending |
-| 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Pending |
-| 5 | Inquiry email | `lib/site.ts` → `email` | Pending |
+| 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Done |
+| 5 | Inquiry email | `lib/site.ts` → `email` | Skipped for now |
 | 6 | Address, map embed/link, hours | `lib/site.ts` → `address`, `mapEmbedUrl`, `mapLink`, `hours` | Pending |
 | 7 | Real product categories | Admin → Categories (the seeded categories are provisional) | Pending |
 | 8 | Per-product grades, thicknesses, sizes, core/face, glue type, finishes, applications | Admin → Products | Pending |
@@ -42,10 +48,10 @@ Where each item goes once confirmed:
 
 ## Decisions made
 - **Reference sites** (sadiqwood.com, patex.com.pk) were used only for structural patterns. No copy, claims, colours or content were taken.
-- **No fabricated content.** Unknown values are `null`/empty, and the UI shows a dashed "To be confirmed" marker or hides the section (testimonials, certifications, map, WhatsApp).
-- **No stock photography.** Product imagery falls back to procedural SVG wood-grain textures that are always labelled "Illustrative texture · photo pending". This avoids mismatched stock photos.
+- **No fabricated content.** Unknown values are `null`/empty, and the UI hides the row or section.
+- **No stock photography.** Product imagery falls back to procedural SVG wood-grain textures that are labelled as illustrations. This avoids mismatched stock photos.
 - **Products page structure:** an overview with a sticky category index, plus a page per category (`/products/[category]`) and per product (`/products/[category]/[product]`). This is better for SEO and stays within the four-section navigation.
-- **Inquiry contact:** name and message are required, plus at least one of phone or email (many buyers prefer phone/WhatsApp). There's a honeypot field for spam.
+- **Quotation form:** name and phone are required, plus a product or a message. The form prepares a WhatsApp message for the visitor to send, and never says it was sent. Once Supabase is connected it also stores the request. Spam: a honeypot field and a per-instance rate limit (`lib/rate-limit.ts`).
 - **Admin access** = Supabase Auth sign-in **and** a row in `admin_users`. This is checked by the proxy (sign-in only, optimistic), by `requireAdmin()` in every admin page and Server Action, and by RLS in Postgres.
 - **Grade guide** (MR / BWR / BWP) is general buyer education, explicitly not a claim about stocked grades.
 
@@ -74,8 +80,8 @@ Where each item goes once confirmed:
 - Not created (deferred): dealers, blog_posts, orders, payments.
 
 ## SEO
-- Per-page metadata and canonicals, title template, Open Graph (generated `opengraph-image`), `sitemap.xml` (excludes preview data), `robots.txt` (disallows `/admin`), admin `noindex`.
-- JSON-LD: Organization (layout), BreadcrumbList (all inner pages), CollectionPage/ItemList (category), Product (only for real data).
+- Per-page metadata and canonicals, title template, Open Graph (generated `opengraph-image`), `sitemap.xml` (all pages and categories), `robots.txt` (disallows `/admin`), admin `noindex`.
+- JSON-LD: HardwareStore (layout), BreadcrumbList (all inner pages), CollectionPage/ItemList (category), Product (only for real data).
 - Redirects: `/home`, `/index` → `/`; `/product` → `/products`; `/about-us` → `/about`; `/contact-us`, `/inquiry` → `/contact`.
 - Security headers: nosniff, Referrer-Policy, X-Frame-Options SAMEORIGIN, Permissions-Policy.
 

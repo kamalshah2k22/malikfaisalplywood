@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Malik Faisal Plywood — Plywood Manufacturer & Supplier";
+export const alt = "Malik Faisal Plywood and Hardware Store, Islamabad";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -12,7 +12,7 @@ export default function OpengraphImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#2b2018" }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 90px" }}>
           <div style={{ display: "flex", fontSize: 26, letterSpacing: 8, color: "#d9a15c", textTransform: "uppercase" }}>
-            Plywood manufacturer &amp; supplier
+            Plywood and hardware store, Islamabad
           </div>
           <div style={{ display: "flex", marginTop: 24, fontSize: 92, color: "#fbf8f2", fontFamily: "serif", lineHeight: 1.05 }}>
             Malik Faisal Plywood

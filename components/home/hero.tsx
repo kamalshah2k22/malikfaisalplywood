@@ -1,8 +1,10 @@
 import { home } from "@/lib/content";
-import { Arrow, ButtonLink, Container } from "@/components/ui/primitives";
+import { whatsappHref } from "@/lib/site";
+import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primitives";
 import { GrainTexture, PlyEdge } from "@/components/ui/grain";
 
 export function Hero() {
+  const wa = whatsappHref("Hello, I found you on your website. I would like a quotation.");
   return (
     <section className="relative overflow-hidden bg-walnut-900 text-cream-100">
       {/* faint grain wash across the whole band */}
@@ -10,18 +12,20 @@ export function Hero() {
 
       <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
         <div className="animate-rise">
-          <p className="eyebrow eyebrow-light">Plywood manufacturer &amp; supplier</p>
+          <p className="eyebrow eyebrow-light">Plywood and hardware, Islamabad</p>
           <h1 className="mt-6 text-[2.6rem] font-medium leading-[1.04] text-cream-50 sm:text-[3.6rem] lg:text-[4.1rem]">
             {home.heroTitle}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-cream-200/80">{home.heroIntro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/products" variant="onDark" size="lg">
-              Browse products <Arrow />
+            <ButtonLink href="/contact#inquiry" variant="onDark" size="lg">
+              Get a quotation <Arrow />
             </ButtonLink>
-            <ButtonLink href="/contact#inquiry" variant="outlineLight" size="lg">
-              Send an inquiry
-            </ButtonLink>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg")}>
+                Chat on WhatsApp
+              </a>
+            )}
           </div>
         </div>
 
@@ -39,9 +43,6 @@ export function Hero() {
           </div>
         </div>
       </Container>
-      <p className="relative pb-4 text-center text-[0.7rem] tracking-wide text-cream-200/40">
-        Textures are illustrative · product photography pending
-      </p>
     </section>
   );
 }

@@ -2,8 +2,8 @@
  * Editorial copy for Home and About.
  *
  * Rules (see PROJECT_STATE.md):
- * - Empty arrays / null = awaiting the business owner. The UI shows a
- *   "To be confirmed" note instead of inventing content.
+ * - Empty arrays / null = awaiting the business owner. The UI hides the
+ *   section instead of inventing content.
  * - `gradeGuide` is general industry knowledge about plywood bonding grades,
  *   not a claim about which grades this business stocks.
  */
@@ -11,7 +11,7 @@
 export const home = {
   heroTitle: "Plywood and panels, chosen for the work they have to do.",
   heroIntro:
-    "Malik Faisal Plywood manufactures and supplies plywood and engineered wood panels. Tell us what you are building and we will help you choose the right board.",
+    "We manufacture and supply plywood and engineered wood panels in Islamabad. Tell us what you are building and we will help you choose the right board.",
   /** Confirmed differentiators only (e.g. own factory, in-house pressing, delivery coverage). */
   whyChooseUs: [] as { title: string; body: string }[],
 };
@@ -21,22 +21,22 @@ export const gradeGuide = [
     code: "MR",
     name: "Moisture resistant",
     exposure: 1,
-    use: "Dry interiors — wardrobes, beds, shelving, wall panelling and office furniture.",
+    use: "Dry interiors such as wardrobes, beds, shelving, wall panelling and office furniture.",
     avoid: "Areas that get wet or stay damp.",
   },
   {
     code: "BWR",
-    name: "Boiling-water resistant",
+    name: "Boiling water resistant",
     exposure: 2,
     use: "Kitchens, bathroom vanities and other humid interiors with occasional splashing.",
     avoid: "Permanent outdoor exposure or immersion.",
   },
   {
     code: "BWP",
-    name: "Boiling-water proof (marine)",
+    name: "Boiling water proof",
     exposure: 3,
-    use: "Exterior joinery, wet areas and anywhere contact with water is regular.",
-    avoid: "Using it where a lower grade would do — it costs more.",
+    use: "Wet areas and joinery where contact with water is regular. Edges still need sealing.",
+    avoid: "Dry rooms where a lower grade would do the job for less.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ export const inquirySteps = [
   },
   {
     title: "Confirm and arrange supply",
-    body: "Agree the quote, then delivery or collection details.",
+    body: "Agree the quotation, then how you will receive the order.",
   },
 ];
 

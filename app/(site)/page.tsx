@@ -8,18 +8,16 @@ import { CtaBand } from "@/components/home/cta-band";
 import { Testimonials } from "@/components/site/testimonials";
 import { ProductCard } from "@/components/catalog/product-card";
 import { Arrow, ButtonLink, Container, SectionHeading } from "@/components/ui/primitives";
-import { PreviewNotice } from "@/components/ui/preview-notice";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {
-  const [{ categories, isPlaceholder }, featured] = await Promise.all([getCatalog(), getFeaturedProducts(4)]);
+  const [{ categories }, featured] = await Promise.all([getCatalog(), getFeaturedProducts(4)]);
 
   return (
     <>
-      <PreviewNotice show={isPlaceholder} />
       <Hero />
       <CategoryIndex categories={categories} />
 

@@ -13,8 +13,8 @@ npm run dev
 ```
 
 Without Supabase variables the site runs in **preview mode**:
-- the catalogue is a clearly labelled provisional structure
-- the inquiry form explains that online inquiries aren't connected yet
+- the catalogue shows six categories without products
+- the quotation form prepares a WhatsApp message instead of storing the request
 - the admin panel shows setup instructions
 
 ## Connect Supabase
@@ -42,7 +42,7 @@ Without Supabase variables the site runs in **preview mode**:
 | Logo | `components/site/logo.tsx` |
 | Colours & fonts | `app/globals.css` (`@theme`), `app/layout.tsx` |
 
-Leave any value that the business has not confirmed as `null`/empty. The site shows a "To be confirmed" marker, or hides the section, rather than display invented details.
+Leave any value that the business has not confirmed as `null`/empty. The site hides it rather than display invented details.
 
 ## Scripts
 

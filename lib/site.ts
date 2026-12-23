@@ -1,10 +1,8 @@
 /**
  * Business details for Malik Faisal Plywood.
  *
- * ONLY `name` is confirmed. Every `null` below is waiting on the business
- * owner (see PROJECT_STATE.md → "Awaiting confirmation"). The UI shows a
- * "to be confirmed" marker for null values and hides features that depend on
- * them (e.g. the WhatsApp button stays hidden until `whatsapp` is set).
+ * A `null` is waiting on the business owner (see PROJECT_STATE.md). The UI
+ * hides null values and any feature that depends on them.
  * Never replace a null with an invented value.
  */
 export type SiteConfig = {
@@ -37,16 +35,17 @@ function resolveSiteUrl() {
 }
 
 export const site: SiteConfig = {
-  name: "Malik Faisal Plywood",
-  shortName: "Malik Faisal",
+  name: "Malik Faisal Plywood and Hardware Store",
+  shortName: "Malik Faisal Plywood",
   url: resolveSiteUrl(),
-  whatsapp: null, // TODO(owner): confirm WhatsApp number
-  phone: null, // TODO(owner): confirm phone number
-  email: null, // TODO(owner): confirm inquiry email
-  address: null, // TODO(owner): confirm factory / office address
-  hours: null, // TODO(owner): confirm business hours
+  whatsapp: "923135577597", // given by the owner, 2026-12-23
+  phone: null, // TODO(owner): number for voice calls
+  email: null, // skipped for now at the owner's request
+  address: { lines: ["Shop 1, Block 94, I&T Centre", "G-9/1"], city: "Islamabad", country: "Pakistan" },
+  hours: null, // TODO(owner): sources disagree
   mapEmbedUrl: null,
-  mapLink: null,
+  mapLink:
+    "https://www.google.com/maps/search/?api=1&query=Malik+Faisal+Plywood+%26+Hardware+Store+G-9+Islamabad",
 };
 
 export const nav = [
@@ -60,6 +59,11 @@ export function whatsappHref(message?: string) {
   if (!site.whatsapp) return null;
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${site.whatsapp}${text}`;
+}
+
+/** WhatsApp number as people in Pakistan write it, e.g. "0313 5577597". */
+export function whatsappDisplay() {
+  return site.whatsapp ? site.whatsapp.replace(/^92(\d{3})(\d+)$/, "0$1 $2") : null;
 }
 
 export function telHref() {

@@ -7,7 +7,7 @@ import { NavLinks, NavLinksStatic } from "./nav-links";
 import { MobileMenu } from "./mobile-menu";
 
 export function Header() {
-  const wa = whatsappHref("Hello Malik Faisal Plywood, I would like to ask about your products.");
+  const wa = whatsappHref("Hello, I found you on your website. I would like to ask about your products.");
   return (
     <header className="sticky top-0 z-40 border-b border-cream-50/10 bg-walnut-900">
       <a
@@ -25,7 +25,7 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
           <Link href="/contact#inquiry" className={buttonClass("onDark", "md")}>
-            Send an inquiry
+            Get a quotation
           </Link>
         </div>
         <MobileMenu whatsapp={wa} />

@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/inquiry", destination: "/contact", permanent: true },
+      // Sample listings from the preview version of the site.
+      { source: "/products/:category/:slug(.*-sample)", destination: "/products/:category", permanent: false },
     ];
   },
   turbopack: {

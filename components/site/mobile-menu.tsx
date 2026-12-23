@@ -79,7 +79,7 @@ export function MobileMenu({ whatsapp }: { whatsapp: string | null }) {
         </nav>
         <div className="mt-10 flex flex-col gap-3">
           <Link href="/contact#inquiry" onClick={() => setOpen(false)} className={buttonClass("onDark", "lg")}>
-            Send an inquiry
+            Get a quotation
           </Link>
           {whatsapp && (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg")}>

@@ -5,30 +5,28 @@ import { ProductCard } from "@/components/catalog/product-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Arrow, Container } from "@/components/ui/primitives";
 import { GrainTexture, toneFor } from "@/components/ui/grain";
-import { PreviewNotice } from "@/components/ui/preview-notice";
 import { CtaBand } from "@/components/home/cta-band";
 
 export const metadata: Metadata = {
-  title: "Products — Plywood, Boards & Veneers",
+  title: "Plywood, Boards and Veneers",
   description:
-    "Browse Malik Faisal Plywood's product range by category, with specifications, finishes and applications for each panel.",
+    "Commercial, shuttering, marine and flexible plywood, block board, particle board and veneers in Islamabad. Ask for current sizes, grades and prices.",
   alternates: { canonical: "/products" },
 };
 
 export default async function ProductsPage() {
-  const { categories, isPlaceholder } = await getCatalog();
+  const { categories } = await getCatalog();
 
   return (
     <>
-      <PreviewNotice show={isPlaceholder} />
       <header className="border-b border-cream-300 bg-cream-50">
         <Container className="py-12 sm:py-16">
           <Breadcrumbs items={[{ href: "/products", label: "Products" }]} />
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <h1 className="text-[2.6rem] font-medium sm:text-[3.4rem]">Product range</h1>
             <p className="text-lg text-muted">
-              Every listing shows its specifications, finishes and typical applications. Can&apos;t see the exact
-              size or grade you need? Ask — we&apos;ll tell you what&apos;s available.
+              Choose a panel type to see what it is used for. Sizes, grades and stock change, so ask us for
+              what is available now.
             </p>
           </div>
         </Container>
@@ -46,7 +44,7 @@ export default async function ProductsPage() {
                   className="flex items-center justify-between gap-3 whitespace-nowrap rounded-xs border border-cream-300 px-3 py-2 text-[0.95rem] text-walnut-800 transition-colors hover:border-sand-400 hover:bg-cream-50 lg:border-transparent lg:px-2"
                 >
                   {c.name}
-                  <span className="text-xs tabular-nums text-muted">{c.products.length}</span>
+                  {c.products.length > 0 && <span className="text-xs tabular-nums text-muted">{c.products.length}</span>}
                 </a>
               </li>
             ))}
@@ -86,11 +84,13 @@ export default async function ProductsPage() {
                 </div>
               ) : (
                 <p className="mt-6 border border-dashed border-sand-400 px-5 py-6 text-muted">
-                  Listings for this category are being prepared.{" "}
-                  <Link href="/contact#inquiry" className="font-semibold text-honey-700 underline underline-offset-4">
-                    Ask us about {c.name.toLowerCase()}
+                  Ask for current availability.{" "}
+                  <Link
+                    href={`/contact?product=${encodeURIComponent(c.name)}#inquiry`}
+                    className="font-semibold text-honey-700 underline underline-offset-4"
+                  >
+                    Get a quotation for {c.name.toLowerCase()}
                   </Link>
-                  .
                 </p>
               )}
             </section>

@@ -20,7 +20,7 @@ export function Gallery({ images, alt, toneKey }: { images: string[]; alt: strin
           <Image
             key={src}
             src={src}
-            alt={i === 0 ? alt : `${alt} — view ${i + 1}`}
+            alt={i === 0 ? alt : `${alt}, view ${i + 1}`}
             fill
             priority={i === 0}
             sizes="(min-width: 1024px) 55vw, 100vw"

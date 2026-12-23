@@ -62,38 +62,6 @@ export function Arrow({ className }: { className?: string }) {
   );
 }
 
-/**
- * Visible marker for content still awaiting confirmation from the business.
- * Intentionally conspicuous so nothing unconfirmed ships unnoticed.
- */
-export function Pending({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      role="note"
-      className={cx(
-        "rounded-xs border border-dashed border-honey-600/60 bg-honey-200/25 px-4 py-3 text-sm text-walnut-800",
-        className,
-      )}
-    >
-      <span className="font-semibold text-honey-700">To be confirmed:</span>{" "}
-      {children}
-    </div>
-  );
-}
-
-export function PendingInline({ label = "To be confirmed", onDark }: { label?: string; onDark?: boolean }) {
-  return (
-    <span
-      className={cx(
-        "rounded-xs border border-dashed px-1.5 py-0.5 text-[0.8em]",
-        onDark ? "border-honey-400/60 text-honey-400" : "border-honey-600/60 text-honey-700",
-      )}
-    >
-      {label}
-    </span>
-  );
-}
-
 export function SectionHeading({
   eyebrow,
   title,

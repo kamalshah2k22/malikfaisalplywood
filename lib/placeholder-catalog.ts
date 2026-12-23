@@ -1,17 +1,11 @@
-import type { Category, Product } from "./types";
+import type { Category } from "./types";
 
 /**
- * PREVIEW-ONLY catalogue, used when Supabase is not configured yet so the
- * site can be reviewed end-to-end. It mirrors supabase/seed.sql.
- *
- * - Category names are a provisional industry-standard structure, NOT the
- *   confirmed product line of Malik Faisal Plywood.
- * - Descriptions explain what each panel type is in general terms; they make
- *   no claim about this business's grades, sizes or quality.
- * - Every specification value is "To be confirmed" on purpose.
+ * Category structure used while Supabase is not configured. It mirrors
+ * supabase/seed.sql. Descriptions explain each panel type in general terms and
+ * make no claim about grades, sizes or test standards. There are no sample
+ * products: category pages invite an availability request instead.
  */
-export const PENDING = "To be confirmed";
-
 export const placeholderCategories: Category[] = [
   {
     id: "ph-commercial",
@@ -33,10 +27,10 @@ export const placeholderCategories: Category[] = [
   },
   {
     id: "ph-marine",
-    name: "Waterproof & Marine Plywood",
+    name: "Marine & Water Resistant Plywood",
     slug: "marine-plywood",
     description:
-      "Plywood bonded for exposure to water and humidity — for kitchens, bathrooms, exterior joinery and other wet areas.",
+      "Plywood with moisture resistant bonding for kitchens, bathrooms and other humid areas. Ask us which grade suits your job.",
     image_url: null,
     sort_order: 30,
   },
@@ -68,28 +62,3 @@ export const placeholderCategories: Category[] = [
     sort_order: 60,
   },
 ];
-
-const pendingSpecs = [
-  { label: "Thickness", value: PENDING },
-  { label: "Sheet size", value: PENDING },
-  { label: "Grade", value: PENDING },
-  { label: "Bonding / glue type", value: PENDING },
-  { label: "Core", value: PENDING },
-  { label: "Face", value: PENDING },
-];
-
-export const placeholderProducts: Product[] = placeholderCategories.map((c, i) => ({
-  id: `ph-product-${c.slug}`,
-  category_id: c.id,
-  name: `${c.name} — sample listing`,
-  slug: `${c.slug}-sample`,
-  summary: "Placeholder listing. Real grades, sizes and specifications will be added once confirmed.",
-  description: null,
-  specifications: pendingSpecs,
-  finish_options: [],
-  applications: [],
-  images: [],
-  is_featured: i < 4,
-  status: "published",
-  sort_order: 0,
-}));
