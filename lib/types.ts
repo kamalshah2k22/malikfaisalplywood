@@ -23,6 +23,8 @@ export type Product = {
   applications: string[];
   images: string[];
   is_featured: boolean;
+  /** Describes a standard type of board, not a confirmed stock item. */
+  is_general?: boolean;
   status: ProductStatus;
   sort_order: number;
 };

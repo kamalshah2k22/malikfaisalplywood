@@ -36,8 +36,8 @@
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -46,7 +46,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 1.5rem;
   }
 
   body {
@@ -159,12 +159,96 @@
   }
 }
 
+/* Motion. Content never depends on it: see components/ui/reveal.tsx. */
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out-soft) var(--reveal-delay, 0ms),
+    translate 0.7s var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+[data-reveal="wait"] {
+  opacity: 0;
+  translate: 0 1.75rem;
+}
+
+/* First screen: moves without fading, so the largest text still paints at once. */
+.rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+}
+.rise-2 {
+  animation-delay: 0.08s;
+}
+.rise-3 {
+  animation-delay: 0.16s;
+}
+@keyframes rise {
+  from {
+    translate: 0 1.75rem;
+  }
+}
+
+/* Banner pictures settle slowly into place. */
+.settle {
+  animation: settle 9s var(--ease-out-soft) both;
+}
+@keyframes settle {
+  from {
+    scale: 1.07;
+  }
+}
+
+/* The plywood edge is laid ply by ply, from alternate sides. */
+.ply-draw g,
+[data-reveal="in"] .ply-reveal g {
+  transform-box: fill-box;
+  animation: ply 0.9s var(--ease-out-soft) calc(var(--ply) * 70ms) both;
+}
+@keyframes ply {
+  from {
+    transform: translateX(var(--ply-from));
+  }
+}
+
+/* Questions open smoothly where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s var(--ease-out-soft),
+      content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.swap {
+  animation: swap 0.4s var(--ease-out-soft);
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

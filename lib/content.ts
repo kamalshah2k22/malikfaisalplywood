@@ -13,7 +13,24 @@ export const home = {
   heroIntro:
     "We manufacture and supply plywood and engineered wood panels in Islamabad. Tell us what you are building and we will help you choose the right board.",
   /** Confirmed differentiators only (e.g. own factory, in-house pressing, delivery coverage). */
-  whyChooseUs: [] as { title: string; body: string }[],
+  whyChooseUs: [
+    {
+      title: "We make and supply",
+      body: "We manufacture plywood as well as supply it, so you can ask us how a board is built, not only what it costs.",
+    },
+    {
+      title: "Boards and hardware together",
+      body: "Plywood, engineered boards and hardware from one store.",
+    },
+    {
+      title: "Advice before you buy",
+      body: "Tell us the job and we will suggest a board, a grade and a thickness.",
+    },
+    {
+      title: "A store you can visit",
+      body: "Come to Shop 1, Block 94, I&T Centre, G-9/1, Islamabad and talk through your job with us.",
+    },
+  ] as { title: string; body: string }[],
 };
 
 export const gradeGuide = [

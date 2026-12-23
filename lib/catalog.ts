@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createPublicClient } from "./supabase/public";
 import { placeholderCategories } from "./placeholder-catalog";
+import { starterProducts } from "./starter-products";
 import type {
   Category,
   CategoryWithProducts,
@@ -56,7 +57,7 @@ export async function getCatalog(): Promise<Catalog> {
   cacheLife("hours");
 
   if (!isSupabaseConfigured) {
-    return { categories: group(placeholderCategories, []) };
+    return { categories: group(placeholderCategories, starterProducts) };
   }
 
   const supabase = createPublicClient();

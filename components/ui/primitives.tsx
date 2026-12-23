@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { Reveal } from "./reveal";
 
 export function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -14,7 +15,7 @@ export function Container({
   children: ReactNode;
   as?: "div" | "section" | "header" | "footer" | "nav";
 }) {
-  return <Tag className={cx("mx-auto w-full max-w-[1240px] px-5 sm:px-8", className)}>{children}</Tag>;
+  return <Tag className={cx("mx-auto w-full max-w-[1240px] px-5 sm:px-8 2xl:max-w-[1400px] min-[112rem]:max-w-[1584px]", className)}>{children}</Tag>;
 }
 
 type Variant = "primary" | "secondary" | "ghost" | "onDark" | "outlineLight";
@@ -78,7 +79,7 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={cx("max-w-2xl", className)}>
+    <Reveal className={cx("max-w-2xl", className)}>
       {eyebrow && <p className={cx("eyebrow", light && "eyebrow-light")}>{eyebrow}</p>}
       <Tag
         className={cx(
@@ -89,9 +90,7 @@ export function SectionHeading({
       >
         {title}
       </Tag>
-      {intro && (
-        <div className={cx("mt-4 text-lg", light ? "text-cream-200/85" : "text-muted")}>{intro}</div>
-      )}
-    </div>
+      {intro && <div className={cx("mt-4 text-lg", light ? "text-cream-200/85" : "text-muted")}>{intro}</div>}
+    </Reveal>
   );
 }

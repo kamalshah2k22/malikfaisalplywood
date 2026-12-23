@@ -112,7 +112,7 @@ export function PlyEdge({
   return (
     <svg aria-hidden="true" className={className} viewBox="0 0 100 100" preserveAspectRatio="none">
       {Array.from({ length: plies }, (_, i) => (
-        <g key={i}>
+        <g key={i} style={{ "--ply": i, "--ply-from": i % 2 ? "100%" : "-100%" } as React.CSSProperties}>
           <rect y={i * h} width="100" height={h} fill={i % 2 ? t.figure : t.base} />
           <rect y={i * h} width="100" height={Math.max(h * 0.06, 0.4)} fill={t.grain} opacity="0.55" />
         </g>

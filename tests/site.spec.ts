@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { buildUses, heroVideo } from "../lib/content";
+import { starterProducts } from "../lib/starter-products";
 
 const whatsapp = "https://wa.me/923135577597";
 const pages = [
@@ -12,6 +13,8 @@ const pages = [
   "/products/flexible-plywood",
   "/products/block-board",
   "/products/veneers",
+  "/products/shuttering-plywood/film-faced-shuttering-plywood",
+  "/products/marine-plywood/bwp-marine-plywood",
   "/about",
   "/contact",
   "/admin/login",
@@ -60,6 +63,19 @@ test("internal links work", async ({ page, request }) => {
   for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
 });
 
+test("every product says its sizes are general and leads to a quotation", async ({ page, request }) => {
+  for (const p of starterProducts) {
+    expect((await request.get(p.images[0])).status(), p.images[0]).toBe(200);
+  }
+  await page.goto("/products");
+  await expect(page.locator("article")).toHaveCount(starterProducts.length);
+  await page.goto("/products/block-board/block-board", { waitUntil: "networkidle" });
+  await expect(page.getByText("common market sizes")).toBeVisible();
+  await expect(page.getByText("not a product photo", { exact: false }).first()).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "Get a quotation" }).first().click();
+  await expect(page.locator("#product_interest")).toHaveValue("Block Board");
+});
+
 test("quotation form validates, then prepares a WhatsApp message", async ({ page }) => {
   await page.goto("/contact?product=Veneers", { waitUntil: "networkidle" });
   await expect(page.locator("#product_interest")).toHaveValue("Veneers");
@@ -106,12 +122,83 @@ test("search engine and security basics", async ({ page, request }) => {
     await page.goto(path);
     seen.add(await page.title());
     seen.add((await page.locator("meta[name=description]").getAttribute("content"))!);
-    await expect(page.locator("meta[property='og:image']").first()).toHaveAttribute("content", /opengraph-image/);
+    await expect(page.locator("meta[property='og:image']").first()).toHaveAttribute("content", /opengraph-image|images\/products/);
   }
   expect(seen.size).toBe((pages.length - 1) * 2);
 
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login/);
+});
+
+test("header is transparent, scrolls away, and back to top returns", async ({ page }) => {
+  await page.goto("/products");
+  const header = page.locator("header").first();
+  const bar = header.getByRole("navigation", { name: "Main" });
+  await expect(bar).toBeInViewport();
+  for (const path of ["/", "/products", "/about", "/contact", "/products/veneers", "/products/veneers/natural-wood-veneer"]) {
+    await page.goto(path);
+    // The banner starts right under the topbar, behind the transparent header.
+    const gap = await page.evaluate(() => {
+      const main = document.querySelector("main")!.getBoundingClientRect().top;
+      return main - document.querySelector("header aside")!.getBoundingClientRect().bottom;
+    });
+    expect(Math.abs(gap), path).toBeLessThan(1);
+  }
+  await page.goto("/products");
+  const up = page.getByRole("button", { name: "Back to top" });
+  await expect(up).toBeHidden();
+  await page.evaluate(() => window.scrollTo({ top: 2500, behavior: "instant" }));
+  await expect(bar).not.toBeInViewport();
+  await up.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(up).toBeHidden();
+});
+
+test("content that animates in always ends up visible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/", "/products"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(page.locator("[data-reveal=wait]").first()).toBeAttached();
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 400) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((r) => setTimeout(r, 60));
+      }
+    });
+    await expect(page.locator("[data-reveal=wait]")).toHaveCount(0);
+  }
+});
+
+test("products dropdown opens by mouse and keyboard", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const bar = page.getByRole("navigation", { name: "Main" });
+  const veneers = bar.getByRole("link", { name: "Veneers" });
+  await expect(veneers).toBeHidden();
+  await bar.getByRole("link", { name: "Products" }).hover();
+  await expect(veneers).toBeVisible();
+  await page.mouse.move(5, 500);
+  await expect(veneers).toBeHidden();
+  const arrow = bar.getByRole("button", { name: "Product categories" });
+  await arrow.focus();
+  await page.keyboard.press("Enter");
+  await expect(veneers).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(veneers).toBeHidden();
+  await expect(arrow).toBeFocused();
+  await page.keyboard.press("Enter");
+  await veneers.click();
+  await expect(page).toHaveURL(/\/products\/veneers$/);
+  await expect(veneers).toBeHidden();
+});
+
+test("phone menu opens, traps focus and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
+  expect(await page.locator("main").evaluate((e: HTMLElement) => e.inert)).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
 });
 
 test.describe("hero video", () => {

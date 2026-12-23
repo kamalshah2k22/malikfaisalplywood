@@ -1,6 +1,6 @@
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
-import { WhatsAppFloat } from "@/components/site/whatsapp-float";
+import { QuickActions } from "@/components/site/quick-actions";
 import { JsonLd } from "@/components/ui/json-ld";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -12,7 +12,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
-      <WhatsAppFloat />
+      <QuickActions />
       <JsonLd
         data={{
           "@context": "https://schema.org",

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getCatalog } from "@/lib/catalog";
 import { site, telHref, whatsappHref } from "@/lib/site";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { MapPin } from "lucide-react";
+import { PageHeader } from "@/components/site/page-header";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Container, buttonClass } from "@/components/ui/primitives";
 import { ContactList } from "@/components/site/contact-list";
 import { InquiryForm, type ProductOption } from "@/components/site/inquiry-form";
@@ -19,7 +21,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const productOptions: ProductOption[] = [
     ...categories.map((c) => ({
       group: c.name,
-      options: c.products.length ? c.products.map((p) => p.name) : [c.name],
+      options: [c.name, ...c.products.map((p) => p.name)],
     })),
     { group: "Hardware", options: ["Hardware"] },
   ];
@@ -29,17 +31,12 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
   return (
     <>
-      <header className="border-b border-cream-300 bg-cream-50">
-        <Container className="py-12 sm:py-16">
-          <Breadcrumbs items={[{ href: "/contact", label: "Contact" }]} />
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <h1 className="text-[2.6rem] font-medium sm:text-[3.4rem]">Talk to us</h1>
-            <p className="text-lg text-muted">
-              For prices, sizes or stock, message us on WhatsApp or fill in the form.
-            </p>
-          </div>
-        </Container>
-      </header>
+      <PageHeader
+        crumbs={[{ href: "/contact", label: "Contact" }]}
+        title="Talk to us"
+        intro="For prices, sizes or stock, message us on WhatsApp or fill in the form."
+        image="/images/category-flexible.webp"
+      />
 
       <Container className="grid gap-14 py-14 lg:grid-cols-[1fr_1.35fr] lg:gap-20 lg:py-20">
         <aside aria-labelledby="direct-title">
@@ -52,7 +49,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             <div className="mt-8 flex flex-wrap gap-3">
               {wa && (
                 <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "md")}>
-                  Chat on WhatsApp
+                  <WhatsAppIcon /> Chat on WhatsApp
                 </a>
               )}
               {tel && (
@@ -79,13 +76,13 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 rel="noopener noreferrer"
                 className={buttonClass("ghost", "md", "mt-3")}
               >
-                Find us on Google Maps
+                <MapPin aria-hidden="true" className="h-5 w-5" /> Find us on Google Maps
               </a>
             )
           )}
         </aside>
 
-        <section id="inquiry" aria-labelledby="inquiry-title" className="scroll-mt-28">
+        <section id="inquiry" aria-labelledby="inquiry-title" className="scroll-mt-8">
           <div className="border border-cream-300 bg-cream-50">
             <PlyEdge plies={7} tone="birch" className="block h-2 w-full" />
             <div className="p-6 sm:p-10">

@@ -22,8 +22,7 @@ export async function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-[0.95rem] text-cream-200/70">
-            Plywood, engineered wood panels and hardware. Ask us for the right grade and thickness for
-            your project.
+            Plywood, engineered wood panels and hardware. Ask us for the right grade and thickness for your project.
           </p>
         </div>
 
@@ -45,10 +44,7 @@ export async function Footer() {
           <ul className="mt-4 space-y-2.5 text-[0.95rem]">
             {categories.map((c) => (
               <li key={c.id}>
-                <Link
-                  href={`/products/${c.slug}`}
-                  className="text-cream-200/80 transition-colors hover:text-cream-50"
-                >
+                <Link href={`/products/${c.slug}`} className="text-cream-200/80 transition-colors hover:text-cream-50">
                   {c.name}
                 </Link>
               </li>

@@ -6,22 +6,22 @@ Before: live site, 23 December 2026, before any changes. After: the new build te
 |---|---|---|
 | Ways for a customer to make contact | None | WhatsApp on every public page, and a quotation form |
 | Web address given to search engines | `localhost` | The real address |
-| Pages in the sitemap | 4 | 10 |
+| Pages in the sitemap | 4 | 22 |
 | Products page on phones | 1132 px wide, scrolls sideways | Fits the screen |
 | "To be confirmed" labels, Products page | 16 | 0 |
 | Automated accessibility problems | 0 | 0, with a stricter set of rules |
 | Content Security Policy | Missing | In place |
-| Automated browser tests | None | 14 |
+| Automated browser tests | None | 18 |
 
 ## Mobile speed, home page (Lighthouse, middle of 3 runs)
 
 | | Before (live) | After (local) |
 |---|---|---|
-| Score | 94 | 90 |
-| Largest content shown | 2.6 s | 3.4 s |
+| Score | 94 | 89 (94 when measured live on 23 December, before the products were added) |
+| Largest content shown | 2.6 s | 3.5 s |
 | Layout shift | 0 | 0 |
 
-The three runs scored 89, 90 and 91, so the page sits right at the target of 90. The home page now has a full-width picture and a film, which the old page did not. The film is requested only after the page has loaded.
+The three runs scored 86, 89 and 89, just under the target of 90. The home page now has a full-width picture and a film, which the old page did not. The film is requested only after the page has loaded.
 
 ## Hero film
 

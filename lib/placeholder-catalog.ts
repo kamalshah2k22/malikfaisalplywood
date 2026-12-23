@@ -3,8 +3,8 @@ import type { Category } from "./types";
 /**
  * Category structure used while Supabase is not configured. It mirrors
  * supabase/seed.sql. Descriptions explain each panel type in general terms and
- * make no claim about grades, sizes or test standards. There are no sample
- * products: category pages invite an availability request instead.
+ * make no claim about grades, sizes or test standards. Product types
+ * are in starter-products.ts.
  */
 export const placeholderCategories: Category[] = [
   {

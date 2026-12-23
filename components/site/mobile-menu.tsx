@@ -2,10 +2,11 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { NavLinks, NavLinksStatic } from "./nav-links";
+import { NavLinks, NavLinksStatic, type NavCategory } from "./nav-links";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { buttonClass } from "@/components/ui/primitives";
 
-export function MobileMenu({ whatsapp }: { whatsapp: string | null }) {
+export function MobileMenu({ whatsapp, categories }: { whatsapp: string | null; categories: NavCategory[] }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -13,7 +14,7 @@ export function MobileMenu({ whatsapp }: { whatsapp: string | null }) {
   useEffect(() => {
     if (!open) return;
     // The page behind the menu is covered, so keep keyboard and screen reader focus inside it.
-    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    const behind = document.querySelectorAll<HTMLElement>("main, footer, aside");
     behind.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -70,11 +71,11 @@ export function MobileMenu({ whatsapp }: { whatsapp: string | null }) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-0 z-40 overflow-y-auto bg-walnut-950 px-6 pb-10 pt-24"
+        className="fixed inset-0 z-40 overflow-y-auto bg-walnut-950 px-6 pb-10 pt-32"
       >
         <nav aria-label="Mobile">
-          <Suspense fallback={<NavLinksStatic variant="mobile" />}>
-            <NavLinks variant="mobile" onNavigate={() => setOpen(false)} />
+          <Suspense fallback={<NavLinksStatic variant="mobile" categories={categories} />}>
+            <NavLinks variant="mobile" categories={categories} onNavigate={() => setOpen(false)} />
           </Suspense>
         </nav>
         <div className="mt-10 flex flex-col gap-3">
@@ -83,7 +84,7 @@ export function MobileMenu({ whatsapp }: { whatsapp: string | null }) {
           </Link>
           {whatsapp && (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg")}>
-              Chat on WhatsApp
+              <WhatsAppIcon /> Chat on WhatsApp
             </a>
           )}
         </div>

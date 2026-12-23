@@ -3,6 +3,7 @@ import { home } from "@/lib/content";
 import { whatsappHref } from "@/lib/site";
 import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primitives";
 import { PlyEdge } from "@/components/ui/grain";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { HeroVideo } from "./hero-video";
 
 /** Full-width hero. Text sits on a dark layer so it stays readable over any frame of the film. */
@@ -16,25 +17,46 @@ export function Hero() {
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-t from-walnut-950 from-50% via-walnut-950/80 via-58% to-transparent to-72% max-md:[@media(max-height:680px)]:from-59% max-md:[@media(max-height:680px)]:via-67% max-md:[@media(max-height:680px)]:to-80% side:bg-linear-to-r side:from-30% side:via-walnut-950/85 side:via-55% side:to-85% side:xl:from-20% side:xl:via-walnut-950/80 side:xl:via-42% side:xl:to-66%"
       />
-      <Container className="relative z-10 flex min-h-[calc(100svh-4.5rem)] items-end pb-24 pt-[38svh] max-md:[@media(max-height:680px)]:pt-[28svh] tablet:min-h-0 tablet:pt-[52vw] side:min-h-[min(calc(100svh-4.5rem),46rem)] side:items-center side:pb-10 side:pt-10">
-        <div className="max-w-xl">
-          <h1 className="text-[2.15rem] font-medium leading-[1.06] text-cream-50 sm:text-[3rem] xl:text-[3.5rem]">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-walnut-950/80 to-transparent"
+      />
+      <Container className="relative z-10 flex min-h-[calc(100svh-2.5rem)] items-end pb-24 pt-[calc(38svh+2rem)] max-md:[@media(max-height:680px)]:pt-[calc(28svh+2rem)] tablet:min-h-0 tablet:pt-[52vw] side:min-h-[min(calc(100svh-3.625rem),62rem)] side:items-center side:pb-10 side:pt-[6.5rem]">
+        <div className="max-w-xl min-[112rem]:max-w-2xl">
+          <p className="rise mb-5 hidden text-sm font-semibold uppercase tracking-[0.14em] text-honey-400 side:block">
+            Plywood and hardware store, Islamabad
+          </p>
+          <h1 className="rise text-[2.15rem] font-medium leading-[1.06] text-cream-50 sm:text-[3rem] xl:text-[3.5rem] min-[112rem]:text-[4.5rem]">
             {home.heroTitle}
           </h1>
-          <p className="mt-5 max-w-md text-honey-200 md:mt-6 md:text-lg">{home.heroIntro}</p>
-          <div className="mt-7 flex flex-wrap gap-3 md:mt-8">
-            <ButtonLink href="/contact#inquiry" variant="onDark" size="lg" className="max-md:h-12 max-md:grow max-md:px-3 max-md:text-[0.95rem]">
+          <p className="rise rise-2 mt-5 max-w-md text-honey-200 md:mt-6 md:text-lg min-[112rem]:max-w-xl min-[112rem]:text-xl">{home.heroIntro}</p>
+          <div className="rise rise-3 mt-7 flex flex-wrap gap-3 md:mt-8">
+            <ButtonLink
+              href="/contact#inquiry"
+              variant="onDark"
+              size="lg"
+              className="max-md:h-12 max-md:grow max-md:px-3 max-md:text-[0.95rem]"
+            >
               Get a quotation <Arrow className="max-md:hidden" />
             </ButtonLink>
             {wa && (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("outlineLight", "lg", "max-md:h-12 max-md:grow max-md:px-3 max-md:text-[0.95rem]")}>
-                Chat on WhatsApp
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass(
+                  "outlineLight",
+                  "lg",
+                  "max-md:h-12 max-md:grow max-md:px-3 max-md:text-[0.95rem]",
+                )}
+              >
+                <WhatsAppIcon className="h-5 w-5 max-md:hidden" /> Chat on WhatsApp
               </a>
             )}
           </div>
         </div>
       </Container>
-      <PlyEdge plies={7} tone="oak" className="relative z-10 block h-2.5 w-full" />
+      <PlyEdge plies={7} tone="oak" className="ply-draw relative z-10 block h-2.5 w-full" />
     </section>
   );
 }
@@ -55,7 +77,11 @@ function HeroPoster() {
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
-      <img {...mobile} alt="" className="absolute inset-0 h-full w-full object-cover max-md:h-[64svh] max-md:object-top tablet:h-[56.25vw] side:max-xl:object-[25%_50%]" />
+      <img
+        {...mobile}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover max-md:h-[64svh] max-md:object-top tablet:h-[56.25vw] side:max-xl:object-[25%_50%]"
+      />
     </picture>
   );
 }

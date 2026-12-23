@@ -30,6 +30,11 @@ export function Gallery({ images, alt, toneKey }: { images: string[]; alt: strin
             )}
           />
         ))}
+        {images[active]?.startsWith("/images/") && (
+          <span className="absolute bottom-3 left-3 rounded-xs bg-walnut-950/80 px-2.5 py-1 text-xs font-medium text-cream-100">
+            3D illustration, not a product photo
+          </span>
+        )}
       </div>
       {images.length > 1 && (
         <ul className="mt-3 grid grid-cols-5 gap-2" aria-label="Product images">

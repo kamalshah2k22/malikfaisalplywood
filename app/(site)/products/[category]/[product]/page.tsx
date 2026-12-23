@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Check } from "lucide-react";
 import { getCatalog, getProduct, productHref } from "@/lib/catalog";
 import { Gallery } from "@/components/catalog/gallery";
 import { SpecTable } from "@/components/catalog/spec-table";
 import { ProductCard } from "@/components/catalog/product-card";
+import { CtaBand } from "@/components/home/cta-band";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primitives";
+import { PlyEdge } from "@/components/ui/grain";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { JsonLd } from "@/components/ui/json-ld";
 import { absoluteUrl, site, whatsappHref } from "@/lib/site";
+
+/**
+ * These pages are prerendered in full. Streaming the content behind a placeholder was tested on
+ * 23 December 2026 and made first visits slower on phones, so the route waits for its content instead.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   const { categories } = await getCatalog();
@@ -40,15 +50,19 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
   return (
     <>
-      <Container className="pt-8 sm:pt-10">
-        <Breadcrumbs
-          items={[
-            { href: "/products", label: "Products" },
-            { href: `/products/${c.slug}`, label: c.name },
-            { href: productHref(c.slug, p.slug), label: p.name },
-          ]}
-        />
-      </Container>
+      <div className="bg-walnut-950 pb-5 pt-24">
+        <Container>
+          <Breadcrumbs
+            light
+            items={[
+              { href: "/products", label: "Products" },
+              { href: `/products/${c.slug}`, label: c.name },
+              { href: productHref(c.slug, p.slug), label: p.name },
+            ]}
+          />
+        </Container>
+      </div>
+      <PlyEdge plies={7} tone="oak" className="ply-draw block h-2.5 w-full" />
 
       <Container className="grid gap-10 py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:py-14">
         <Gallery images={p.images} alt={p.name} toneKey={c.slug} />
@@ -64,7 +78,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             </ButtonLink>
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost", "lg")}>
-                Ask on WhatsApp
+                <WhatsAppIcon /> Ask on WhatsApp
               </a>
             )}
           </div>
@@ -76,6 +90,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             <div className="mt-4">
               <SpecTable rows={p.specifications} caption={`${p.name} specifications`} />
             </div>
+            {p.is_general && (
+              <p className="mt-4 text-sm text-muted">
+                These are common market sizes for this type of board. We confirm current stock, sizes and prices in your
+                quotation.
+              </p>
+            )}
           </section>
         </div>
       </Container>
@@ -96,7 +116,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </div>
 
           <div>
-            <h2 className="text-2xl font-medium">Grain &amp; finish options</h2>
+            <h2 className="text-2xl font-medium">{p.is_general ? "Suitable finishes" : "Finish options"}</h2>
             {p.finish_options.length ? (
               <ul className="mt-4 flex flex-wrap gap-2">
                 {p.finish_options.map((f) => (
@@ -111,12 +131,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </div>
 
           <div>
-            <h2 className="text-2xl font-medium">Applications</h2>
+            <h2 className="text-2xl font-medium">Where it is used</h2>
             {p.applications.length ? (
               <ul className="mt-4 space-y-2.5">
                 {p.applications.map((a) => (
                   <li key={a} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-3 shrink-0 bg-honey-500" />
+                    <Check aria-hidden="true" strokeWidth={2} className="mt-0.5 h-5 w-5 shrink-0 text-honey-600" />
                     {a}
                   </li>
                 ))}
@@ -139,27 +159,32 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         </Container>
       )}
 
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: p.name,
-          url: absoluteUrl(productHref(c.slug, p.slug)),
-          category: c.name,
-          brand: { "@type": "Brand", name: site.name },
-          ...(p.summary || p.description ? { description: p.summary ?? p.description } : {}),
-          ...(p.images.length ? { image: p.images } : {}),
-          ...(p.specifications.length
-            ? {
-                additionalProperty: p.specifications.map((s) => ({
-                  "@type": "PropertyValue",
-                  name: s.label,
-                  value: s.value,
-                })),
-              }
-            : {}),
-        }}
-      />
+      <CtaBand showSteps={false} />
+
+      {/* General board types are not items for sale, so they carry no Product data. */}
+      {!p.is_general && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.name,
+            url: absoluteUrl(productHref(c.slug, p.slug)),
+            category: c.name,
+            brand: { "@type": "Brand", name: site.name },
+            ...(p.summary || p.description ? { description: p.summary ?? p.description } : {}),
+            ...(p.images.length ? { image: p.images } : {}),
+            ...(p.specifications.length
+              ? {
+                  additionalProperty: p.specifications.map((s) => ({
+                    "@type": "PropertyValue",
+                    name: s.label,
+                    value: s.value,
+                  })),
+                }
+              : {}),
+          }}
+        />
+      )}
     </>
   );
 }

@@ -1,0 +1,1 @@
+import fs from 'fs';import {open} from './libp.mjs';const {p,close}=await open();await p.goto(p.url()+'?w=1920&h=760');await p.waitForFunction('window.ready');fs.writeFileSync('banner-boards.jpg',Buffer.from(await p.evaluate(()=>shot('banner-boards')),'base64'));await close();

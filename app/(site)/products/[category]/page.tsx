@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { Check, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getCatalog, getCategory, productHref } from "@/lib/catalog";
-import { ProductMedia } from "@/components/catalog/product-media";
+import { ProductCard } from "@/components/catalog/product-card";
 import { SpecTable } from "@/components/catalog/spec-table";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHeader } from "@/components/site/page-header";
+import { Reveal } from "@/components/ui/reveal";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Arrow, ButtonLink, Container, buttonClass } from "@/components/ui/primitives";
 import { GrainTexture, toneFor } from "@/components/ui/grain";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -17,6 +19,12 @@ const EMPTY = "__none__";
 
 /** Shown until real specifications are added for a category; each reads "Ask for current availability". */
 const openSpecs = ["Thickness", "Sheet size", "Grade", "Glue type", "Finish"].map((label) => ({ label, value: "" }));
+
+/**
+ * These pages are prerendered in full. Streaming the content behind a placeholder was tested on
+ * 23 December 2026 and made first visits slower on phones, so the route waits for its content instead.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   const { categories } = await getCatalog();
@@ -30,9 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   if (!category) return {};
   return {
     title: category.name,
-    description:
-      category.description ??
-      `${category.name} from Malik Faisal Plywood and Hardware Store, Islamabad.`,
+    description: category.description ?? `${category.name} from Malik Faisal Plywood and Hardware Store, Islamabad.`,
     alternates: { canonical: `/products/${category.slug}` },
   };
 }
@@ -50,97 +56,64 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
 
   return (
     <>
-      <header className="relative overflow-hidden bg-walnut-900">
-        {image ? (
-          <Image src={image} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover" />
-        ) : (
+      <PageHeader
+        crumbs={[
+          { href: "/products", label: "Products" },
+          { href: `/products/${category.slug}`, label: category.name },
+        ]}
+        title={category.name}
+        intro={category.description}
+        image={image}
+        fallback={
           <GrainTexture tone={toneFor(category.slug)} seed={4} className="absolute inset-0 h-full w-full opacity-70" />
-        )}
-        <div className="absolute inset-0 bg-linear-to-r from-walnut-950 via-walnut-950/85 via-45% to-walnut-950/10" />
-        <Container className="relative py-14 sm:py-20">
-          <Breadcrumbs
-            light
-            items={[
-              { href: "/products", label: "Products" },
-              { href: `/products/${category.slug}`, label: category.name },
-            ]}
-          />
-          <h1 className="mt-10 max-w-3xl text-[2.6rem] font-medium text-cream-50 sm:text-[3.6rem]">
-            {category.name}
-          </h1>
-          {category.description && (
-            <p className="mt-5 max-w-2xl text-lg text-cream-100/85">{category.description}</p>
-          )}
-        </Container>
-      </header>
+        }
+      />
 
       <Container className="py-14 sm:py-20">
         {category.products.length === 0 ? (
           <div className="grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-          <div>
-            <h2 className="text-2xl font-medium">Sizes and grades</h2>
-            <p className="mt-3 text-muted">
-              Stock changes, so we confirm the details for each order. Tell us the thickness, size and quantity you
-              need.
-            </p>
-            <div className="mt-6">
-              <SpecTable rows={openSpecs} caption={`${category.name} specifications`} />
+            <div>
+              <h2 className="text-2xl font-medium">Sizes and grades</h2>
+              <p className="mt-3 text-muted">
+                Stock changes, so we confirm the details for each order. Tell us the thickness, size and quantity you
+                need.
+              </p>
+              <div className="mt-6">
+                <SpecTable rows={openSpecs} caption={`${category.name} specifications`} />
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink href={quoteHref} size="lg">
+                  Get a quotation <Arrow />
+                </ButtonLink>
+                {wa && (
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost", "lg")}>
+                    <WhatsAppIcon /> Ask on WhatsApp
+                  </a>
+                )}
+              </div>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={quoteHref} size="lg">
-                Get a quotation <Arrow />
-              </ButtonLink>
-              {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost", "lg")}>
-                  Ask on WhatsApp
-                </a>
-              )}
-            </div>
-          </div>
-          {guide && <Guide uses={guide.uses} tips={[...guide.tips, ...storageTips]} />}
+            {guide && (
+              <div className="space-y-10">
+                <Guide uses={guide.uses} tips={[...guide.tips, ...storageTips]} />
+              </div>
+            )}
           </div>
         ) : (
-          <ul className="space-y-8">
-            {category.products.map((p, i) => (
-              <li key={p.id}>
-                <article className="group grid overflow-hidden border border-cream-300 bg-cream-50 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                  <Link href={productHref(category.slug, p.slug)} tabIndex={-1} aria-hidden="true">
-                    <ProductMedia
-                      src={p.images[0]}
-                      alt=""
-                      toneKey={category.slug}
-                      seed={i + 3}
-                      className="aspect-[4/3] h-full md:aspect-auto md:min-h-72"
-                      sizes="(min-width: 768px) 40vw, 100vw"
-                    />
-                  </Link>
-                  <div className="flex flex-col p-6 sm:p-8">
-                    <h2 className="text-[1.7rem] font-medium">
-                      <Link href={productHref(category.slug, p.slug)} className="hover:text-honey-700">
-                        {p.name}
-                      </Link>
-                    </h2>
-                    {p.summary && <p className="mt-2 text-muted">{p.summary}</p>}
-                    <div className="mt-5">
-                      <SpecTable rows={p.specifications.slice(0, 4)} caption={`${p.name} key specifications`} />
-                    </div>
-                    <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                      <ButtonLink href={productHref(category.slug, p.slug)} size="md">
-                        Full specifications <Arrow />
-                      </ButtonLink>
-                      <ButtonLink
-                        href={`/contact?product=${encodeURIComponent(p.name)}#inquiry`}
-                        variant="ghost"
-                        size="md"
-                      >
-                        Get a quotation
-                      </ButtonLink>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <>
+            <h2 className="text-[2rem] font-medium">Boards in this range</h2>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:gap-8">
+              {category.products.map((p, i) => (
+                <Reveal as="li" key={p.id} delay={(i % 2) * 90} className="flex">
+                  <ProductCard product={p} category={category} seed={i + 3} className="w-full" />
+                </Reveal>
+              ))}
+            </ul>
+            {guide && (
+              <div className="mt-16 grid gap-10 sm:mt-20 lg:grid-cols-2 lg:gap-20">
+                <Guide uses={guide.uses} tips={[...guide.tips, ...storageTips]} />
+              </div>
+            )}
+          </>
         )}
 
         {others.length > 0 && (
@@ -194,24 +167,25 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
 
 function Guide({ uses, tips }: { uses: string[]; tips: string[] }) {
   return (
-    <div className="space-y-10">
+    <>
       {(
         [
-          ["Where it is used", uses],
-          ["Care and storage", tips],
+          ["Where it is used", uses, Check],
+          ["Care and storage", tips, ShieldCheck],
         ] as const
-      ).map(([title, items]) => (
+      ).map(([title, items, Icon]) => (
         <section key={title}>
           <h2 className="text-2xl font-medium">{title}</h2>
           <ul className="mt-4 divide-y divide-cream-300 border-y border-cream-300">
             {items.map((item) => (
-              <li key={item} className="py-3">
+              <li key={item} className="flex gap-3 py-3">
+                <Icon aria-hidden="true" strokeWidth={1.75} className="mt-0.5 h-5 w-5 shrink-0 text-honey-600" />
                 {item}
               </li>
             ))}
           </ul>
         </section>
       ))}
-    </div>
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { Droplet } from "lucide-react";
 import { gradeGuide } from "@/lib/content";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 
@@ -16,8 +17,8 @@ export function GradeGuide() {
               title={<span id="grade-title">Choosing the right bonding grade</span>}
               intro={
                 <p>
-                  The glue that bonds the plies decides how a panel copes with moisture. Matching the
-                  grade to the room saves money and avoids failures.
+                  The glue that bonds the plies decides how a panel copes with moisture. Matching the grade to the room
+                  saves money and avoids failures.
                 </p>
               }
             />
@@ -30,15 +31,15 @@ export function GradeGuide() {
             {gradeGuide.map((g) => (
               <article key={g.code} className="flex flex-col bg-cream-50 p-6">
                 <p className="font-serif text-4xl font-semibold text-walnut-800">{g.code}</p>
-                <h3 className="mt-1 font-sans text-sm font-semibold text-honey-700">
-                  {g.name}
-                </h3>
+                <h3 className="mt-1 font-sans text-sm font-semibold text-honey-700">{g.name}</h3>
                 <div className="mt-5" aria-label={`Moisture exposure: ${g.exposure} of 3`} role="img">
-                  <div className="flex gap-1">
+                  <div className="flex gap-1.5">
                     {[1, 2, 3].map((n) => (
-                      <span
+                      <Droplet
                         key={n}
-                        className={`h-1.5 flex-1 ${n <= g.exposure ? "bg-honey-500" : "bg-cream-300"}`}
+                        aria-hidden="true"
+                        strokeWidth={1.5}
+                        className={`h-6 w-6 ${n <= g.exposure ? "fill-honey-500 text-honey-600" : "text-sand-400"}`}
                       />
                     ))}
                   </div>

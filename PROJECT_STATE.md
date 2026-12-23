@@ -20,13 +20,15 @@ _Last updated: 2026-12-23. The redesign plan is in docs/diagnosis.md, the film b
 
 ## Published but not yet confirmed by the owner
 - The six product categories.
+- The 12 board types in `lib/starter-products.ts`, their common thicknesses and uses. Each page says they are common market sizes, not stock. They are replaced by the admin panel list as soon as Supabase is connected, so enter the real products there first.
+- The four points under "What you can expect from us" (`home.whyChooseUs` in `lib/content.ts`). They are based on facts the owner gave, but the owner has not approved the wording.
 
 ## Awaiting confirmation from the business owner
 Where each item goes once confirmed:
 
 | # | Item | Where to put it | Status |
 |---|------|-----------------|--------|
-| 1 | Logo (SVG preferred) | `components/site/logo.tsx` (the current wordmark is temporary) | Pending |
+| 1 | Logo | `components/site/logo.tsx`, source files in `docs/logo/` (an M made of three ply layers, designed 2026-12-23) | Live on the site; owner to confirm, or send an existing logo |
 | 2 | Brand colours/fonts | `app/globals.css` `@theme`, `app/layout.tsx` | Done: Option B, dark walnut |
 | 3 | Phone | `lib/site.ts` → `phone` | Pending |
 | 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Done |
@@ -38,7 +40,7 @@ Where each item goes once confirmed:
 | 10 | Certifications (real only) | `lib/content.ts` → `about.certifications` (section hidden while empty) | Pending |
 | 11 | Company story / founding facts | `lib/content.ts` → `about.story`, `about.facts` | Pending |
 | 12 | Vision, Mission, Values | `lib/content.ts` → `about.vision`, `about.mission`, `about.values` | Pending |
-| 13 | "Why choose us" differentiators | `lib/content.ts` → `home.whyChooseUs` | Pending |
+| 13 | "Why choose us" differentiators | `lib/content.ts` → `home.whyChooseUs` | Draft live, wording to approve |
 | 14 | Testimonials with permission | Admin → Testimonials (section hidden while none are published) | Pending |
 | 15 | Real product/factory photos | Admin → Products → Images (illustrative textures are shown until then) | Pending |
 | 16 | Inquiry email notifications wanted? | Not built (see "Unresolved") | Pending |
@@ -59,9 +61,11 @@ Where each item goes once confirmed:
 - Palette (Option B, chosen by the owner 2026-12-23): walnut `#4a2f1c` for cards, `#1c130c` for the hero, `#241810` for the header; brass `#c9984f` buttons (text variant `#80551f` on cream, `#e0b36c` on walnut); cream `#f6f0e6`; ink `#221c16`.
 - Type: Fraunces (headings, variable opsz) + Inter (body), via `next/font`.
 - Signature motifs: a **ply-edge** graphic (laminated plies seen from the panel edge) used as section dividers, the **three-ply eyebrow rule**, and 3D close-ups per category (`categoryImages` in `lib/content.ts`), with grain textures as the fallback.
-- Small radii (2–3px), hairline borders, no glassmorphism, gradients or floating decoration.
+- Header: a cream topbar (address, WhatsApp; no "manufacture and supply" line, at the owner's request), a Products dropdown, with a transparent header over the dark banner every page starts with (`components/site/page-header.tsx`). It scrolls away; a back to top button appears after the first screen.
+- Icons: Lucide (`lucide-react`, free ISC licence) plus the WhatsApp mark.
+- Small radii (6 to 8px), hairline borders, no glassmorphism, gradients or floating decoration.
 - Each section is laid out for its content: walnut picture cards (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
-- Motion: interim 3D hero film (`heroVideo` in `lib/content.ts`, source in `docs/hero-film/`), slow grain zoom on hover, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
+- Motion: interim 3D hero film (`heroVideo` in `lib/content.ts`, source in `docs/hero-film/`), content that eases in on scroll (`components/ui/reveal.tsx`), plywood edges laid ply by ply, slow picture zoom, underline/arrow transitions. All disabled under `prefers-reduced-motion`.
 
 ## Architecture
 - Next.js 16.5 App Router, TypeScript, Tailwind CSS 4, **Cache Components + Partial Prefetching** enabled.

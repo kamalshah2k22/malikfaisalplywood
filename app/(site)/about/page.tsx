@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { about } from "@/lib/content";
 import { site } from "@/lib/site";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHeader } from "@/components/site/page-header";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 import { PlyEdge } from "@/components/ui/grain";
 import { ContactList } from "@/components/site/contact-list";
+import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { CtaBand } from "@/components/home/cta-band";
 
 export const metadata: Metadata = {
@@ -23,18 +24,24 @@ const statements = [
 export default function AboutPage() {
   return (
     <>
-      <header className="border-b border-cream-300 bg-cream-50">
-        <Container className="py-12 sm:py-16">
-          <Breadcrumbs items={[{ href: "/about", label: "About" }]} />
-          <h1 className="mt-8 max-w-3xl text-[2.6rem] font-medium sm:text-[3.4rem]">About {site.shortName}</h1>
-        </Container>
-      </header>
+      <PageHeader
+        crumbs={[{ href: "/about", label: "About" }]}
+        title={<>About {site.shortName}</>}
+        intro="A plywood and hardware store in G-9, Islamabad that makes boards as well as supplying them."
+        image="/images/category-commercial.webp"
+      />
 
       <section aria-labelledby="who-title" className="py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
           <div className="hidden lg:block" aria-hidden="true">
             <div className="relative aspect-[4/3] overflow-hidden rounded-t-xs">
-              <Image src="/images/hero-house.webp" alt="" fill sizes="(min-width: 1024px) 500px, 1px" className="object-cover object-[82%_50%]" />
+              <Image
+                src="/images/hero-house.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 500px, 1px"
+                className="object-cover object-[82%_50%]"
+              />
             </div>
             <PlyEdge plies={13} tone="oak" className="block h-6 w-full" />
           </div>
@@ -49,12 +56,11 @@ export default function AboutPage() {
               ) : (
                 <>
                   <p>
-                    {site.name} manufactures and supplies plywood and engineered wood panels for furniture,
-                    interiors and construction.
+                    {site.name} manufactures and supplies plywood and engineered wood panels for furniture, interiors
+                    and construction.
                   </p>
                   <p>
-                    Tell us what you are building, and we will help you match the board, thickness and grade to
-                    the job.
+                    Tell us what you are building, and we will help you match the board, thickness and grade to the job.
                   </p>
                 </>
               )}
@@ -136,7 +142,8 @@ export default function AboutPage() {
         </section>
       )}
 
-      <CtaBand showSteps={false} />
+      <WhyChooseUs />
+      <CtaBand />
     </>
   );
 }

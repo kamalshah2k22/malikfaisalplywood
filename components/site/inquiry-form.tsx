@@ -38,7 +38,7 @@ export function InquiryForm({
         tabIndex={-1}
         aria-live="polite"
         className={cx(
-          "scroll-mt-28 outline-none",
+          "scroll-mt-8 outline-none",
           done && "border-l-2 border-success bg-success/10 px-4 py-4 text-walnut-900",
           state.status === "error" && "border-l-2 border-danger bg-danger/5 px-4 py-3 text-danger",
         )}

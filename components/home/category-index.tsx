@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CategoryWithProducts } from "@/lib/types";
 import { categoryImages } from "@/lib/content";
 import { Arrow, ButtonLink, Container, SectionHeading } from "@/components/ui/primitives";
+import { Reveal } from "@/components/ui/reveal";
 import { GrainTexture, toneFor } from "@/components/ui/grain";
 
 /** Product range as walnut cards. The picture fades into the card. */
@@ -25,7 +26,12 @@ export function CategoryIndex({ categories }: { categories: CategoryWithProducts
           {categories.map((c, i) => {
             const image = categoryImages[c.slug];
             return (
-              <li key={c.id} className="group relative flex flex-col overflow-hidden rounded-xs bg-walnut-800">
+              <Reveal
+                as="li"
+                key={c.id}
+                delay={(i % 3) * 90}
+                className="group relative flex flex-col overflow-hidden rounded-xs bg-walnut-800"
+              >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   {image ? (
                     <Image
@@ -50,11 +56,12 @@ export function CategoryIndex({ categories }: { categories: CategoryWithProducts
                     </Link>
                   </h3>
                   {c.description && <p className="mt-2 text-honey-200">{c.description}</p>}
-                  <span className="mt-auto pt-5 font-semibold text-honey-400">
+                  <span className="mt-auto flex items-center gap-2 pt-5 font-semibold text-honey-400">
                     <span className="border-b border-honey-400 pb-0.5">Sizes and grades</span>
+                    <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>
-              </li>
+              </Reveal>
             );
           })}
         </ul>
