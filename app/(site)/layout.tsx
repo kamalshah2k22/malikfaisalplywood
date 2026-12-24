@@ -32,6 +32,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
                 },
               }
             : {}),
+          ...(site.social.some((s) => s.url) ? { sameAs: site.social.flatMap((s) => s.url ?? []) } : {}),
           ...(site.mapLink ? { hasMap: site.mapLink } : {}),
         }}
       />

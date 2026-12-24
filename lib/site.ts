@@ -5,6 +5,8 @@
  * hides null values and any feature that depends on them.
  * Never replace a null with an invented value.
  */
+export type SocialName = "Facebook" | "Instagram" | "LinkedIn";
+
 export type SiteConfig = {
   name: string;
   shortName: string;
@@ -14,6 +16,10 @@ export type SiteConfig = {
   /** Display format, e.g. "+92 300 1234567". */
   phone: string | null;
   email: string | null;
+  /** Dummy text shown in the topbar and footer while `email` is null. Never a link, never in search data. */
+  emailPlaceholder: string | null;
+  /** Full profile addresses. The icon is shown but is not a link while `url` is null. */
+  social: { name: SocialName; url: string | null }[];
   address: { lines: string[]; city: string; country: string } | null;
   hours: string | null;
   /** Google Maps embed for the contact page. Needs no API key. */
@@ -44,7 +50,15 @@ export const site: SiteConfig = {
   url: resolveSiteUrl(),
   whatsapp: "923135577597", // given by the owner, 2026-12-23
   phone: null, // TODO(owner): number for voice calls
-  email: null, // skipped for now at the owner's request
+  email: null, // TODO(owner): real address
+  // Dummy at the owner's request. example.com is reserved, so nobody else can receive customers' mail.
+  emailPlaceholder: "info@example.com",
+  // TODO(owner): profile links
+  social: [
+    { name: "Facebook", url: null },
+    { name: "Instagram", url: null },
+    { name: "LinkedIn", url: null },
+  ],
   address: { lines: ["Shop 1, Block 94, I&T Centre", "G-9/1"], city: "Islamabad", country: "Pakistan" },
   hours: null, // TODO(owner): sources disagree
   // This search opens the store's own Google listing. Check the pin again if the wording changes.

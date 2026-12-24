@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/primitives";
 import { PlyEdge } from "@/components/ui/grain";
 import { Logo } from "./logo";
 import { ContactList } from "./contact-list";
+import { SocialLinks } from "./social-links";
 
 export async function Footer() {
   "use cache";
@@ -24,6 +25,7 @@ export async function Footer() {
           <p className="mt-5 max-w-xs text-[0.95rem] text-cream-200/70">
             Plywood, engineered wood panels and hardware. Ask us for the right grade and thickness for your project.
           </p>
+          <SocialLinks tone="dark" className="mt-6" />
         </div>
 
         <nav aria-label="Footer">

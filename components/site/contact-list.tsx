@@ -42,7 +42,7 @@ export function ContactList({
     },
     { label: "Phone", value: site.phone, href: telHref() },
     { label: "WhatsApp", value: whatsappDisplay(), href: whatsappHref(), external: true },
-    { label: "Email", value: site.email, href: site.email ? `mailto:${site.email}` : null },
+    { label: "Email", value: site.email ?? (compact ? site.emailPlaceholder : null), href: site.email ? `mailto:${site.email}` : null },
     ...(compact ? [] : [{ label: "Hours", value: site.hours } as Row]),
   ];
 

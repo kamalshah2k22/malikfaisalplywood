@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site, telHref, whatsappDisplay, whatsappHref } from "@/lib/site";
 import { Container } from "@/components/ui/primitives";
+import { SocialLinks } from "./social-links";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const link =
@@ -22,22 +23,17 @@ export function Topbar() {
               {area}, {site.address.city}
             </span>
             <span className="max-md:hidden">
-              {site.address.lines.join(", ")}, {site.address.city}, {site.address.country}
+              {site.address.lines.join(", ")}, {site.address.city}
+              <span className="max-xl:hidden">, {site.address.country}</span>
             </span>
           </a>
         )}
-        <div className="flex items-center gap-7">
-          {/* Phone and email appear here once they are set in lib/site.ts. */}
+        <div className="flex items-center gap-5 xl:gap-7">
+          {/* Set the phone, email and social links in lib/site.ts. */}
           {tel && (
             <a href={tel} className={`${link} max-md:hidden`}>
               <Phone aria-hidden="true" className={icon} />
               {site.phone}
-            </a>
-          )}
-          {site.email && (
-            <a href={`mailto:${site.email}`} className={`${link} max-lg:hidden`}>
-              <Mail aria-hidden="true" className={icon} />
-              {site.email}
             </a>
           )}
           {wa && (
@@ -47,6 +43,20 @@ export function Topbar() {
               {whatsappDisplay()}
             </a>
           )}
+          {site.email ? (
+            <a href={`mailto:${site.email}`} className={`${link} max-lg:hidden`}>
+              <Mail aria-hidden="true" className={icon} />
+              {site.email}
+            </a>
+          ) : (
+            site.emailPlaceholder && (
+              <span className="inline-flex items-center gap-2.5 max-lg:hidden">
+                <Mail aria-hidden="true" className={icon} />
+                {site.emailPlaceholder}
+              </span>
+            )
+          )}
+          <SocialLinks className="border-l border-walnut-800/20 pl-3 max-lg:hidden xl:pl-5" />
         </div>
       </Container>
     </aside>
