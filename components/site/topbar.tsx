@@ -5,7 +5,7 @@ import { SocialLinks } from "./social-links";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 const link =
-  "inline-flex min-h-10 items-center gap-2.5 underline-offset-4 transition-colors hover:text-honey-700 hover:underline";
+  "inline-flex min-h-10 items-center gap-2.5 transition-colors hover:text-honey-700";
 const icon = "h-[1.1rem] w-[1.1rem] shrink-0 text-honey-700";
 
 /** Cream strip above the header: address on the left, ways to reach the store on the right. */

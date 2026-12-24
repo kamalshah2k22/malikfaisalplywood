@@ -65,12 +65,12 @@ export function HeroVideo() {
       <button
         type="button"
         onClick={toggle}
-        className="absolute right-5 top-[5.25rem] z-20 flex h-11 min-w-11 items-center justify-center gap-2 rounded-xs border border-cream-50/40 bg-walnut-950/70 text-sm font-semibold text-cream-50 hover:bg-walnut-950 sm:right-[max(2rem,calc(50%-36.75rem))] sm:px-3.5 lg:top-24 2xl:right-[calc(50%-41.75rem)] min-[112rem]:right-[calc(50%-47.5rem)]"
+        className="absolute right-5 top-[5.25rem] z-20 flex h-11 w-11 items-center justify-center rounded-xs border border-cream-50/40 bg-walnut-950/70 text-cream-50 hover:bg-walnut-950 sm:right-[max(2rem,calc(50%-41.75rem))] lg:top-24 min-[112rem]:right-[calc(50%-47.5rem)]"
       >
         <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
           {playing ? <path d="M3 2h4v12H3zM9 2h4v12H9z" /> : <path d="M4 2l10 6-10 6z" />}
         </svg>
-        <span className="max-sm:sr-only">{playing ? "Pause video" : "Play video"}</span>
+        <span className="sr-only">{playing ? "Pause video" : "Play video"}</span>
       </button>
     </>
   );

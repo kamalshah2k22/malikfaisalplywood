@@ -51,7 +51,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           {wa && (
             <ContactCard
               icon={<WhatsAppIcon className="h-7 w-7" />}
-              title="WhatsApp"
+              title="Message us"
               value={whatsappDisplay()}
               note="Send your list, a drawing or a photo."
               action="Start a chat"

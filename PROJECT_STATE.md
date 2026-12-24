@@ -64,6 +64,7 @@ Where each item goes once confirmed:
 - Signature motifs: a **ply-edge** graphic (laminated plies seen from the panel edge) used as section dividers, the **three-ply eyebrow rule**, and 3D close-ups per category (`categoryImages` in `lib/content.ts`), with grain textures as the fallback.
 - Header: a cream topbar (address, WhatsApp; no "manufacture and supply" line, at the owner's request), a Products dropdown, with a transparent header over the dark banner every page starts with (`components/site/page-header.tsx`). It scrolls away; a back to top button appears after the first screen.
 - Icons: Lucide (`lucide-react`, free ISC licence) plus the WhatsApp mark.
+- Desktop scale: the root font size is 90% on mouse-driven screens from 1024 to 1791 px wide (owner preferred the 90% browser zoom look). Use rem for all sizes so everything follows.
 - Small radii (6 to 8px), hairline borders, no glassmorphism, gradients or floating decoration.
 - Each section is laid out for its content: walnut picture cards (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
 - Motion: interim 3D hero film (`heroVideo` in `lib/content.ts`, source in `docs/hero-film/`), content that eases in on scroll (`components/ui/reveal.tsx`), plywood edges laid ply by ply, slow picture zoom, underline/arrow transitions. All disabled under `prefers-reduced-motion`.

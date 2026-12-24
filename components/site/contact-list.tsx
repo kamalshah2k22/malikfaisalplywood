@@ -27,13 +27,9 @@ export function ContactList({
       label: "Address",
       value: site.address ? (
         <>
-          {site.address.lines.map((l) => (
-            <span key={l} className="block">
-              {l}
-            </span>
-          ))}
+          <span className="block">{site.address.lines.slice(0, -1).join(", ")}</span>
           <span className="block">
-            {site.address.city}, {site.address.country}
+            {site.address.lines.at(-1)}, {site.address.city}, {site.address.country}
           </span>
         </>
       ) : null,
@@ -53,22 +49,18 @@ export function ContactList({
       {rows
         .filter((r) => r.value != null)
         .map((r) => (
-          <div key={r.label} className={compact ? "" : "grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4"}>
-            <dt
-              className={cx(
-                "flex items-center gap-2 text-sm font-semibold sm:self-start",
-                dark ? "text-cream-200/75" : "text-muted",
-              )}
-            >
-              <RowIcon label={r.label} className={cx("h-4 w-4 shrink-0", dark ? "text-honey-400" : "text-honey-600")} />
-              {r.label}
+          <div key={r.label} className="flex gap-3">
+            {/* The icon says what the row is; the word stays for screen readers. */}
+            <dt className="shrink-0 pt-1">
+              <RowIcon label={r.label} className={cx("h-[1.1rem] w-[1.1rem]", dark ? "text-honey-400" : "text-honey-600")} />
+              <span className="sr-only">{r.label}</span>
             </dt>
-            <dd className={cx(compact && "mt-0.5", dark ? "text-cream-100" : "text-walnut-900")}>
+            <dd className={dark ? "text-cream-100" : "text-walnut-900"}>
               {r.href ? (
                 <a
                   href={r.href}
                   {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="underline decoration-honey-500/50 underline-offset-4 transition-colors hover:decoration-honey-500"
+                  className={cx("transition-colors", dark ? "hover:text-honey-400" : "hover:text-honey-700")}
                 >
                   {r.value}
                 </a>

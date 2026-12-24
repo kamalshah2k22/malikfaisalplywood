@@ -15,7 +15,7 @@ export function Container({
   children: ReactNode;
   as?: "div" | "section" | "header" | "footer" | "nav";
 }) {
-  return <Tag className={cx("mx-auto w-full max-w-[1240px] px-5 sm:px-8 2xl:max-w-[1400px] min-[112rem]:max-w-[1584px]", className)}>{children}</Tag>;
+  return <Tag className={cx("mx-auto w-full max-w-[87.5rem] px-5 sm:px-8 min-[112rem]:max-w-[99rem]", className)}>{children}</Tag>;
 }
 
 type Variant = "primary" | "secondary" | "ghost" | "onDark" | "outlineLight";

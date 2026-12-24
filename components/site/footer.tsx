@@ -25,6 +25,10 @@ export async function Footer() {
           <p className="mt-5 max-w-xs text-[0.95rem] text-cream-200/70">
             Plywood, engineered wood panels and hardware. Ask us for the right grade and thickness for your project.
           </p>
+          <p className="mt-3 max-w-xs text-[0.95rem] text-cream-200/70">
+            You will find boards for furniture, kitchens, doors and concrete formwork, with hardware in the same store.
+            Visit us in <span className="whitespace-nowrap">G-9/1</span>, Islamabad, or send us your list for a quotation.
+          </p>
           <SocialLinks tone="dark" className="mt-6" />
         </div>
 
