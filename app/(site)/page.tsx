@@ -30,11 +30,11 @@ export default async function HomePage() {
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <SectionHeading
-                eyebrow="Where to start"
-                title={<span id="featured-title">Boards for common jobs</span>}
+                eyebrow="Popular boards"
+                title={<span id="featured-title">Boards for everyday work</span>}
               />
               <ButtonLink href="/products" variant="ghost">
-                View full range <Arrow />
+                See all products <Arrow />
               </ButtonLink>
             </div>
             <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">

@@ -22,12 +22,14 @@ export default async function ProductsPage() {
     <>
       <PageHeader
         crumbs={[{ href: "/products", label: "Products" }]}
-        title="Product range"
-        intro="Compare boards by use, thickness and moisture. Stock changes, so ask us for current sizes and prices."
+        title="Our Plywood And Boards"
+        accent="Plywood And Boards"
+        intro="See where each board is used and choose the right one. Then ask us for today's sizes and prices."
+        points={["For homes and offices", "For kitchens and bathrooms", "For construction"]}
         image="/images/banner-boards.webp"
       />
 
-      <Container className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:py-20">
+      <Container className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12 lg:py-20">
         {/* Category index — sticky on desktop, horizontal scroller on mobile */}
         <nav aria-label="Product categories" className="lg:sticky lg:top-8 lg:self-start">
           <p className="eyebrow">Categories</p>
@@ -36,7 +38,7 @@ export default async function ProductsPage() {
               <li key={c.id} className="shrink-0">
                 <a
                   href={`#${c.slug}`}
-                  className="flex items-center justify-between gap-3 whitespace-nowrap rounded-xs border border-cream-300 px-3 py-2 text-[0.95rem] text-walnut-800 transition-colors hover:border-sand-400 hover:bg-cream-50 lg:border-transparent lg:px-2"
+                  className="flex items-center justify-between gap-3 whitespace-nowrap rounded-xs border border-cream-300 px-3 py-2 text-[0.95rem] text-walnut-800 transition-colors hover:border-sand-400 hover:bg-cream-50 lg:whitespace-normal lg:border-transparent lg:px-3"
                 >
                   {c.name}
                 </a>

@@ -28,12 +28,12 @@ export function CtaBand({ showSteps = true }: { showSteps?: boolean }) {
       >
         <div className={showSteps ? undefined : "lg:flex lg:items-end lg:justify-between lg:gap-12"}>
           <div>
-            <p className="eyebrow eyebrow-light">Quotations &amp; specifications</p>
+            <p className="eyebrow eyebrow-light">Ask for a price</p>
             <h2 id="cta-title" className="mt-4 text-[2rem] font-medium text-cream-50 sm:text-[2.6rem]">
               Tell us what you&apos;re building.
             </h2>
             <p className="mt-4 max-w-md text-lg text-cream-200/80">
-              Send your requirement and we&apos;ll come back with suitable boards and a quotation.
+              Send us your list. We will reply with the right boards and a price.
             </p>
           </div>
           <div className={showSteps ? "mt-8 flex flex-wrap gap-3" : "mt-8 flex shrink-0 flex-wrap gap-3 lg:mt-0"}>

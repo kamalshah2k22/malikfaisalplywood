@@ -6,7 +6,7 @@ import "./globals.css";
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 const description =
-  "Malik Faisal Plywood and Hardware Store manufactures and supplies plywood and engineered wood panels in G-9, Islamabad. Ask for a quotation on WhatsApp.";
+  "Malik Faisal Plywood and Hardware Store makes and supplies plywood and wood boards in G-9, Islamabad. Ask for prices on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

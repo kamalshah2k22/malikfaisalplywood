@@ -24,13 +24,20 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.reveal = "wait";
+    // The observer reports the starting position itself. Measuring each item here would force one layout per item.
+    let first = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        el.dataset.reveal = "in";
-        observer.disconnect();
+        const below = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+        if (first && below) {
+          first = false;
+          el.dataset.reveal = "wait";
+          return;
+        }
+        if (first || entry.isIntersecting) {
+          if (el.dataset.reveal) el.dataset.reveal = "in";
+          observer.disconnect();
+        }
       },
       { rootMargin: "0px 0px -8% 0px" },
     );

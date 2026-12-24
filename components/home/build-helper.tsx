@@ -39,7 +39,7 @@ export function BuildHelper({ categories }: { categories: { slug: string; name: 
         <SectionHeading
           eyebrow="Find your board"
           title={<span id="helper-title">What are you building?</span>}
-          intro="Pick a job and we will suggest where to start."
+          intro="Choose your work and we will suggest a board."
         />
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
           <fieldset>
@@ -72,7 +72,7 @@ export function BuildHelper({ categories }: { categories: { slug: string; name: 
 
           <div aria-live="polite" className="border border-cream-300 bg-cream-100 p-6 sm:p-8">
             <div key={pick.id} className="swap">
-              <p className="text-sm text-muted">For {pick.use.toLowerCase()}, start with</p>
+              <p className="text-sm text-muted">For {pick.use.toLowerCase()}, we suggest</p>
               <h3 className="mt-1 text-[1.7rem] font-medium">{pick.category.name}</h3>
               <dl className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
@@ -100,7 +100,7 @@ export function BuildHelper({ categories }: { categories: { slug: string; name: 
                 </ButtonLink>
               </div>
               <p className="mt-5 text-sm text-muted">
-                General guidance. We confirm the right board with you before you buy.
+                This is a general guide. We will confirm the right board with you before you buy.
               </p>
             </div>
           </div>

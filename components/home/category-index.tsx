@@ -15,7 +15,7 @@ export function CategoryIndex({ categories }: { categories: CategoryWithProducts
           <SectionHeading
             eyebrow="Product range"
             title={<span id="range-title">What we make and supply</span>}
-            intro="Pick a category to see what it is used for and ask for current sizes and prices."
+            intro="Choose a type to see where it is used, then ask us for sizes and prices."
           />
           <ButtonLink href="/products" variant="ghost">
             All products <Arrow />
@@ -57,7 +57,7 @@ export function CategoryIndex({ categories }: { categories: CategoryWithProducts
                   </h3>
                   {c.description && <p className="mt-2 text-honey-200">{c.description}</p>}
                   <span className="mt-auto flex items-center gap-2 pt-5 font-semibold text-honey-400">
-                    <span className="border-b border-honey-400 pb-0.5">Sizes and grades</span>
+                    <span className="border-b border-honey-400 pb-0.5">See details</span>
                     <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>

@@ -6,12 +6,12 @@ Before: live site, 23 December 2026, before any changes. After: the new build te
 |---|---|---|
 | Ways for a customer to make contact | None | WhatsApp on every public page, and a quotation form |
 | Web address given to search engines | `localhost` | The real address |
-| Pages in the sitemap | 4 | 22 |
+| Pages in the sitemap | 4 | 24 |
 | Products page on phones | 1132 px wide, scrolls sideways | Fits the screen |
 | "To be confirmed" labels, Products page | 16 | 0 |
 | Automated accessibility problems | 0 | 0, with a stricter set of rules |
 | Content Security Policy | Missing | In place |
-| Automated browser tests | None | 44 |
+| Automated browser tests | None | 50 |
 
 ## Mobile speed, home page (Lighthouse, middle of 3 runs)
 
@@ -33,9 +33,18 @@ An interim 3D film of a plywood model house is in place: 12 seconds, silent, loo
 - Nothing is downloaded when reduced motion or data saver is on.
 - Text contrast was measured over 6 moments of the film at 11 screen sizes, from 360x640 to 1920x1080. The lowest result was 6.5 for the heading and 8.2 for the text. The minimum is 3 for large headings and 4.5 for text.
 
+## QA round, 24 December 2026 (local build)
+
+- 16 pages at 10 widths from 320 to 2560 px: no sideways scroll, no cut-off text, all links at least 24 px tall.
+- Firefox and WebKit (the engine in Safari) as Mac, iPhone and iPad: pages, menu, picture slider, full-screen view and quotation form work.
+- The hero film did not start in WebKit because the muted attribute was missing from the page. Fixed.
+- Heading font reduced from 118 KB to 67 KB.
+- Lighthouse mobile, local: 87 to 92 for performance, 100 for the rest.
+- Reading ease of the page text rose from 79 to 90 (about school grade 3).
+
 ## Not tested
 
-Real phones, Safari and Firefox, a screen reader, a real WhatsApp message, and the admin panel with a database.
+Real phones, a screen reader, a real WhatsApp message, and the admin panel with a database.
 
 ## Running the tests
 

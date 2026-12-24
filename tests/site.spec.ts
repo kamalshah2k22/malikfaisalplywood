@@ -17,6 +17,8 @@ const pages = [
   "/products/marine-plywood/bwp-marine-plywood",
   "/about",
   "/contact",
+  "/privacy",
+  "/terms",
   "/admin/login",
 ];
 
@@ -75,7 +77,6 @@ test("every product says its sizes are general and leads to a quotation", async 
   await expect(page.locator("article")).toHaveCount(starterProducts.length);
   await page.goto("/products/block-board/block-board", { waitUntil: "networkidle" });
   await expect(page.getByText("common market sizes")).toBeVisible();
-  await expect(page.getByText("not a product photo", { exact: false }).first()).toBeVisible();
   await page.getByRole("main").getByRole("link", { name: "Get a quotation" }).first().click();
   await expect(page.locator("#product_interest")).toHaveValue("Block Board");
 });
@@ -98,6 +99,39 @@ test("quotation form validates, then prepares a WhatsApp message", async ({ page
     expect(url.searchParams.get("text")).toContain(part);
   }
   await expect(page.locator("form [aria-live]")).toContainText("not sent yet");
+});
+
+test("product pictures slide, and open full screen", async ({ page }) => {
+  for (const p of starterProducts) expect(p.images.length, p.slug).toBeGreaterThanOrEqual(3);
+  await page.goto("/products/block-board/block-board", { waitUntil: "networkidle" });
+  const gallery = page.getByRole("group", { name: "Pictures of" });
+  await expect(gallery.getByText("1 / 4")).toBeVisible();
+  await gallery.getByRole("button", { name: "Next picture" }).click();
+  await expect(gallery.getByText("2 / 4")).toBeVisible();
+  await gallery.getByRole("button", { name: "Full sheets", exact: true }).click();
+  await expect(gallery.getByText("4 / 4")).toBeVisible();
+  await gallery.getByRole("button", { name: /Open full screen/ }).click();
+  const view = page.getByRole("dialog");
+  await expect(view).toContainText("4 of 4");
+  expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("ArrowRight");
+  await expect(view).toContainText("1 of 4");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Escape");
+  await expect(view).toBeHidden();
+  await expect(gallery.getByText("2 / 4")).toBeVisible();
+});
+
+test("category names fit inside their boxes", async ({ page }) => {
+  for (const width of [1024, 1280, 1520, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/products");
+    const over = await page
+      .getByRole("navigation", { name: "Product categories" })
+      .locator("a")
+      .evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth).length);
+    expect(over, `${width}px`).toBe(0);
+  }
 });
 
 test("contact page shows the store on a map with directions", async ({ page }) => {

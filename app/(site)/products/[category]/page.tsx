@@ -62,6 +62,8 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           { href: `/products/${category.slug}`, label: category.name },
         ]}
         title={category.name}
+        accent={category.name.includes(" & ") ? category.name.split(" & ").at(-1) : category.name.split(" ").slice(1).join(" ")}
+        points={guide?.uses.slice(0, 3)}
         intro={category.description}
         image={image}
         fallback={
@@ -100,7 +102,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           </div>
         ) : (
           <>
-            <h2 className="text-[2rem] font-medium">Boards in this range</h2>
+            <h2 className="text-[2rem] font-medium">Boards you can choose</h2>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:gap-8">
               {category.products.map((p, i) => (
                 <Reveal as="li" key={p.id} delay={(i % 2) * 90} className="flex">
@@ -119,7 +121,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
         {others.length > 0 && (
           <nav aria-labelledby="other-cats" className="mt-20 border-t border-cream-300 pt-10">
             <h2 id="other-cats" className="eyebrow">
-              Other categories
+              Other types of board
             </h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {others.map((c) => (

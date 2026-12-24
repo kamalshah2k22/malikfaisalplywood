@@ -11,7 +11,7 @@ import { CtaBand } from "@/components/home/cta-band";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${site.name} manufactures and supplies plywood and engineered wood panels from its store in G-9, Islamabad.`,
+  description: `${site.name} makes and supplies plywood and wood boards from its store in G-9, Islamabad.`,
   alternates: { canonical: "/about" },
 };
 
@@ -26,9 +26,11 @@ export default function AboutPage() {
     <>
       <PageHeader
         crumbs={[{ href: "/about", label: "About" }]}
-        title={<>About {site.shortName}</>}
-        intro="A plywood and hardware store in G-9, Islamabad that makes boards as well as supplying them."
-        image="/images/category-commercial.webp"
+        title={`About ${site.shortName}`}
+        accent={site.shortName}
+        intro="A plywood and hardware store in G-9, Islamabad. We make boards and supply them too."
+        points={["We make and supply", "Boards and hardware", "Advice before you buy"]}
+        image="/images/category-marine.webp"
       />
 
       <section aria-labelledby="who-title" className="py-16 sm:py-24">
@@ -56,18 +58,18 @@ export default function AboutPage() {
               ) : (
                 <>
                   <p>
-                    {site.name} manufactures and supplies plywood and engineered wood panels for furniture, interiors
-                    and construction.
+                    {site.name} makes and supplies plywood and wood boards for furniture, homes, offices and
+                    construction.
                   </p>
                   <p>
-                    Tell us what you are building, and we will help you match the board, thickness and grade to the job.
+                    Tell us what you are building. We will help you choose the right board and thickness.
                   </p>
                 </>
               )}
             </div>
             <ContactList className="mt-10" />
             <ButtonLink href="/products" variant="ghost" className="mt-8">
-              See the product range
+              See our products
             </ButtonLink>
 
             {about.facts.length > 0 && (

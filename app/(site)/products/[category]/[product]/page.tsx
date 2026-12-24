@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[categor
   const data = await getProduct(category, product);
   if (!data) return {};
   const { product: p, category: c } = data;
-  const description = p.summary ?? `${p.name}, ${c.name} from ${site.name}. Specifications, finishes and applications.`;
+  const description = p.summary ?? `${p.name}, ${c.name} from ${site.name}. Sizes, finishes and uses.`;
   return {
     title: `${p.name}, ${c.name}`,
     description,
@@ -85,15 +85,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
           <section aria-labelledby="specs-title" className="mt-12">
             <h2 id="specs-title" className="font-sans text-sm font-semibold text-honey-700">
-              Specifications
+              Sizes and details
             </h2>
             <div className="mt-4">
               <SpecTable rows={p.specifications} caption={`${p.name} specifications`} />
             </div>
             {p.is_general && (
               <p className="mt-4 text-sm text-muted">
-                These are common market sizes for this type of board. We confirm current stock, sizes and prices in your
-                quotation.
+                These are common market sizes. We will tell you our stock, sizes and prices when you ask.
               </p>
             )}
           </section>
@@ -116,7 +115,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
           </div>
 
           <div>
-            <h2 className="text-2xl font-medium">{p.is_general ? "Suitable finishes" : "Finish options"}</h2>
+            <h2 className="text-2xl font-medium">{p.is_general ? "You can finish it with" : "Finish options"}</h2>
             {p.finish_options.length ? (
               <ul className="mt-4 flex flex-wrap gap-2">
                 {p.finish_options.map((f) => (
@@ -126,7 +125,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-muted">Ask for current availability.</p>
+              <p className="mt-4 text-muted">Ask us what we have.</p>
             )}
           </div>
 
@@ -142,7 +141,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 text-muted">Tell us the job and we will advise.</p>
+              <p className="mt-4 text-muted">Tell us your work and we will advise you.</p>
             )}
           </div>
         </Container>

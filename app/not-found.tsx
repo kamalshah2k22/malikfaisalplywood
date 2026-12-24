@@ -11,14 +11,14 @@ export default function NotFound() {
           <PlyEdge plies={7} tone="oak" className="block h-3 w-full" />
         </div>
         <p className="eyebrow mt-10 justify-center">Error 404</p>
-        <h1 className="mt-4 text-[2.4rem] font-medium">This page isn&apos;t in stock.</h1>
-        <p className="mt-3 text-muted">The page you were looking for has moved or no longer exists.</p>
+        <h1 className="mt-4 text-[2.4rem] font-medium">Page Not Found</h1>
+        <p className="mt-3 text-muted">This page has moved or is no longer here. Please go back to the home page.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className={buttonClass("primary")}>
             Back to home
           </Link>
           <Link href="/products" className={buttonClass("ghost")}>
-            Browse products
+            See products
           </Link>
         </div>
       </div>

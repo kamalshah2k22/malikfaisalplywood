@@ -64,6 +64,10 @@
     }
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     background-color: var(--color-cream-100);
     color: var(--color-ink);

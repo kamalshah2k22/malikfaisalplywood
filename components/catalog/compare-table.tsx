@@ -17,9 +17,9 @@ export function CompareTable({ categories }: { categories: CategoryWithProducts[
     <section aria-labelledby="compare-title" className="border-t border-cream-300 bg-cream-50 py-16 sm:py-24">
       <Container>
         <SectionHeading
-          eyebrow="Compare"
-          title={<span id="compare-title">Which board copes with what</span>}
-          intro="Common market sizes, as a starting point. We confirm the right board and current stock with you."
+          eyebrow="Side by side"
+          title={<span id="compare-title">Compare the boards</span>}
+          intro="These are common market sizes. We will confirm the right board and our stock with you."
         />
         <table className="mt-10 w-full border-collapse text-left">
           <caption className="sr-only">Boards compared by common thickness and moisture</caption>
@@ -38,16 +38,16 @@ export function CompareTable({ categories }: { categories: CategoryWithProducts[
           <tbody>
             {rows.map(({ product: p, values }) => (
               <tr key={p.id} className="border-b border-cream-300 max-md:block max-md:py-4">
-                <th scope="row" className="font-semibold max-md:block md:py-3.5 md:pr-6">
+                <th scope="row" className="font-semibold max-md:block md:py-2.5 md:pr-6">
                   <Link
                     href={productHref(p.category.slug, p.slug)}
-                    className="text-walnut-800 underline decoration-honey-500 underline-offset-4 hover:decoration-2"
+                    className="inline-block py-1 text-walnut-800 underline decoration-honey-500 underline-offset-4 hover:decoration-2"
                   >
                     {p.name}
                   </Link>
                 </th>
                 {values.map((v, i) => (
-                  <td key={columns[i]} className="text-muted max-md:mt-1 max-md:block md:py-3.5 md:pr-6">
+                  <td key={columns[i]} className="text-muted max-md:mt-1 max-md:block md:py-2.5 md:pr-6">
                     <span className="font-semibold text-walnut-800 md:hidden">{columns[i]}: </span>
                     {v}
                   </td>

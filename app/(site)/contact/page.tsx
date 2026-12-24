@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Tell us what you need", body: "The board, thickness, sheet size and quantity, or just the job you are doing." },
+  { title: "Tell us what you need", body: "The board, thickness, sheet size and number of sheets, or just the work you are doing." },
   { title: "Check it and send it", body: "Your details open as a WhatsApp message. Nothing is sent until you press send." },
-  { title: "We reply with a price", body: "We confirm current stock, sizes and prices, and answer your questions." },
+  { title: "We reply with a price", body: "We tell you our stock, sizes and prices, and answer your questions." },
 ];
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
@@ -40,8 +40,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     <>
       <PageHeader
         crumbs={[{ href: "/contact", label: "Contact" }]}
-        title="Talk to us"
-        intro="For prices, sizes or stock, message us on WhatsApp or fill in the form."
+        title="Talk To Us"
+        accent="To Us"
+        intro="Ask us for prices, sizes or stock. Send a WhatsApp message or fill in the form."
         image="/images/category-flexible.webp"
       />
 
@@ -119,7 +120,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               Not sure which board?
             </h3>
             <p className="mt-2 text-muted">
-              Leave the product as &quot;Not sure yet&quot; and tell us what you are building, or pick your job in our
+              Leave the product as &quot;Not sure yet&quot; and tell us what you are building, or choose your work in our
               short guide.
             </p>
             <Link

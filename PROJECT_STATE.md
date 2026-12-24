@@ -34,6 +34,7 @@ Where each item goes once confirmed:
 | 4 | WhatsApp number (digits, international) | `lib/site.ts` → `whatsapp` (turns on the floating button and WhatsApp CTAs) | Done |
 | 5 | Inquiry email | `lib/site.ts` → `email` | Skipped for now |
 | 5b | Real email and social links (Facebook, Instagram, LinkedIn). A dummy `info@example.com` and unlinked icons are showing | `lib/site.ts` → `email`, `social` | Pending |
+| 5c | Read and approve the privacy and terms pages; give delivery, return and payment rules if they should be stated. Update the privacy page if a database, email or analytics is added | `app/(site)/privacy`, `app/(site)/terms` | Pending |
 | 6 | Address, map embed/link, hours | `lib/site.ts` → `address`, `mapEmbedUrl`, `mapLink`, `hours` | Address and map are live. Hours pending. Google lists "Shop 1-3, Plot 95, Street 31", the site says "Shop 1, Block 94": owner to confirm which is right |
 | 7 | Real product categories | Admin → Categories (the seeded categories are provisional) | Pending |
 | 8 | Per-product grades, thicknesses, sizes, core/face, glue type, finishes, applications | Admin → Products | Pending |
@@ -65,6 +66,9 @@ Where each item goes once confirmed:
 - Header: a cream topbar (address, WhatsApp; no "manufacture and supply" line, at the owner's request), a Products dropdown, with a transparent header over the dark banner every page starts with (`components/site/page-header.tsx`). It scrolls away; a back to top button appears after the first screen.
 - Icons: Lucide (`lucide-react`, free ISC licence) plus the WhatsApp mark.
 - Desktop scale: the root font size is 90% on mouse-driven screens from 1024 to 1791 px wide (owner preferred the 90% browser zoom look). Use rem for all sizes so everything follows.
+- Hero: Title Case headline with a gold middle line, and quick links by use along the bottom on wide screens (`home.heroTitle`, `home.heroLinks`). The "3D illustration" label was removed from product pictures at the owner's request; the Terms page carries that information.
+- Wording: short, simple English for customers in Pakistan (about 10 words a sentence). Prefer everyday words: pillar, not column; damp, not humid; shuttering, not formwork; "make", not "manufacture".
+- Page banner titles use Title Case with the closing words in gold (`components/site/page-header.tsx`).
 - Small radii (6 to 8px), hairline borders, no glassmorphism, gradients or floating decoration.
 - Each section is laid out for its content: walnut picture cards (categories), a comparison grid on a moisture-exposure scale (grade guide), a printed data-sheet table (specs), a long-form reading column (story), a facing pair on dark (vision/mission), and a step band (inquiry process).
 - Motion: interim 3D hero film (`heroVideo` in `lib/content.ts`, source in `docs/hero-film/`), content that eases in on scroll (`components/ui/reveal.tsx`), plywood edges laid ply by ply, slow picture zoom, underline/arrow transitions. All disabled under `prefers-reduced-motion`.

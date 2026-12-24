@@ -12,7 +12,7 @@ export const placeholderCategories: Category[] = [
     name: "Commercial Plywood",
     slug: "commercial-plywood",
     description:
-      "General-purpose plywood for interior furniture, cabinetry, partitions and panelling, where the panel will be laminated, veneered or painted.",
+      "Everyday plywood for furniture, cabinets and wall panels in dry rooms. Cover it with laminate, veneer or paint.",
     image_url: null,
     sort_order: 10,
   },
@@ -21,7 +21,7 @@ export const placeholderCategories: Category[] = [
     name: "Shuttering Plywood",
     slug: "shuttering-plywood",
     description:
-      "Construction-grade panels used as formwork for casting concrete slabs, columns and walls on site.",
+      "Strong boards that hold wet concrete in place for roofs, slabs, pillars and walls.",
     image_url: null,
     sort_order: 20,
   },
@@ -30,7 +30,7 @@ export const placeholderCategories: Category[] = [
     name: "Marine & Water Resistant Plywood",
     slug: "marine-plywood",
     description:
-      "Plywood with moisture resistant bonding for kitchens, bathrooms and other humid areas. Ask us which grade suits your job.",
+      "Plywood with water resistant glue for kitchens, bathrooms and damp rooms. Ask us which type suits your work.",
     image_url: null,
     sort_order: 30,
   },
@@ -39,7 +39,7 @@ export const placeholderCategories: Category[] = [
     name: "Flexible Plywood",
     slug: "flexible-plywood",
     description:
-      "Thin, bendable plywood for curved furniture, columns, counters and architectural details.",
+      "Thin plywood that bends, for curved furniture, round pillars and counters.",
     image_url: null,
     sort_order: 40,
   },
@@ -48,7 +48,7 @@ export const placeholderCategories: Category[] = [
     name: "Block Board & Particle Board",
     slug: "block-board",
     description:
-      "Solid-core and particle-core boards for doors, shelving, tables and long-span furniture components.",
+      "Flat boards for doors, shelves, tables and large furniture in dry rooms.",
     image_url: null,
     sort_order: 50,
   },
@@ -57,7 +57,7 @@ export const placeholderCategories: Category[] = [
     name: "Veneers",
     slug: "veneers",
     description:
-      "Thin decorative wood sheets for finishing furniture, doors and wall panelling with a natural grain surface.",
+      "Thin sheets of real wood that give furniture, doors and walls a natural look.",
     image_url: null,
     sort_order: 60,
   },

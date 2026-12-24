@@ -77,7 +77,7 @@ export function ProductCard({ product, category, variant = "catalog", seed = 3, 
           <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden border border-walnut-600 bg-walnut-600 text-sm">
             {keySpecs.map((s) => (
               <div key={s.label} className="bg-walnut-800 px-2.5 py-2">
-                <dt className="flex items-center gap-1.5 whitespace-nowrap text-[max(0.8rem,12.5px)] font-semibold text-honey-200">
+                <dt className="flex items-center gap-1.5 text-[max(0.8rem,12.5px)] font-semibold text-honey-200">
                   <SpecIcon label={s.label} className="h-3.5 w-3.5 shrink-0 text-honey-400 max-[430px]:hidden" />
                   {s.label}
                 </dt>

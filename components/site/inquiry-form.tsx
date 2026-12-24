@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { submitInquiry, type InquiryField, type InquiryState } from "@/app/actions/inquiry";
 import { Button, buttonClass, cx } from "@/components/ui/primitives";
@@ -142,6 +143,13 @@ export function InquiryForm({
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
         {pending ? "Preparing..." : "Prepare my request"}
       </Button>
+      <p className="text-sm text-muted">
+        See how we handle your details in our{" "}
+        <Link href="/privacy" className="font-semibold text-honey-700 underline underline-offset-4">
+          privacy policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }

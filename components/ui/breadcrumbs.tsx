@@ -9,7 +9,7 @@ export function Breadcrumbs({ items, light }: { items: Crumb[]; light?: boolean 
   return (
     <>
       <nav aria-label="Breadcrumb" className="text-sm">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <ol className="flex flex-wrap items-center gap-x-2">
           {all.map((c, i) => {
             const last = i === all.length - 1;
             return (
@@ -24,8 +24,8 @@ export function Breadcrumbs({ items, light }: { items: Crumb[]; light?: boolean 
                       href={c.href}
                       className={
                         light
-                          ? "text-cream-200/70 hover:text-cream-50"
-                          : "text-muted underline-offset-4 hover:text-walnut-800 hover:underline"
+                          ? "inline-block py-1 text-cream-200/70 hover:text-cream-50"
+                          : "inline-block py-1 text-muted underline-offset-4 hover:text-walnut-800 hover:underline"
                       }
                     >
                       {c.label}

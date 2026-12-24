@@ -14,16 +14,16 @@ export function GradeGuide() {
           <div>
             <SectionHeading
               eyebrow="Buyer's guide"
-              title={<span id="grade-title">Choosing the right bonding grade</span>}
+              title={<span id="grade-title">Which plywood can handle water?</span>}
               intro={
                 <p>
-                  The glue that bonds the plies decides how a panel copes with moisture. Matching the grade to the room
-                  saves money and avoids failures.
+                  Plywood comes in three common types: MR, BWR and BWP. The difference is the glue inside. Choose the
+                  right one for your room and you save money and trouble later.
                 </p>
               }
             />
             <p className="mt-6 text-sm text-muted">
-              General guidance only. Ask us which grades are available for each product.
+              This is a general guide. Ask us which types we have for each product.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export function GradeGuide() {
               <article key={g.code} className="flex flex-col bg-cream-50 p-6">
                 <p className="font-serif text-4xl font-semibold text-walnut-800">{g.code}</p>
                 <h3 className="mt-1 font-sans text-sm font-semibold text-honey-700">{g.name}</h3>
-                <div className="mt-5" aria-label={`Moisture exposure: ${g.exposure} of 3`} role="img">
+                <div className="mt-5" aria-label={`Water: ${g.exposure} of 3`} role="img">
                   <div className="flex gap-1.5">
                     {[1, 2, 3].map((n) => (
                       <Droplet
@@ -43,7 +43,7 @@ export function GradeGuide() {
                       />
                     ))}
                   </div>
-                  <p className="mt-1.5 text-sm text-muted">Moisture exposure</p>
+                  <p className="mt-1.5 text-sm text-muted">How much water it can handle</p>
                 </div>
                 <dl className="mt-5 space-y-4 text-[0.95rem]">
                   <div>

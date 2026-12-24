@@ -74,6 +74,12 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** Shown at the bottom of the footer. */
+export const legal = [
+  { href: "/privacy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms of use" },
+] as const;
+
 export function whatsappHref(message?: string) {
   if (!site.whatsapp) return null;
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
