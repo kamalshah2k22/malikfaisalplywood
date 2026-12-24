@@ -11,6 +11,9 @@ node render.mjs 720 1280 master-m.mp4
 node category-pictures.mjs
 node product-pictures.mjs
 node banner.mjs
+node making.mjs
 ```
 
 Google Chrome must be installed. Then export the files with the settings in section 9 of `docs/hero-video.md`.
+
+`making.mjs` draws the About page film, "How plywood is made" (12 seconds, scene in `product.html`). It explains plywood in general and does not show the store's own workshop. It is exported at 960x720 to `public/video/plywood-making.webm` (VP9, crf 34) and `.mp4` (H.264, crf 24). The poster `public/images/plywood-making.webp` is the frame at 4.2 seconds.

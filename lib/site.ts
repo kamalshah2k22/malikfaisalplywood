@@ -25,8 +25,6 @@ export type SiteConfig = {
   /** Google Maps embed for the contact page. Needs no API key. */
   mapEmbedUrl: string | null;
   mapLink: string | null;
-  /** Opens Google Maps with a route to the store. */
-  directionsLink: string | null;
 };
 
 /**
@@ -64,7 +62,6 @@ export const site: SiteConfig = {
   // This search opens the store's own Google listing. Check the pin again if the wording changes.
   mapEmbedUrl: `https://www.google.com/maps?q=${mapQuery}&z=16&hl=en&output=embed`,
   mapLink: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
-  directionsLink: `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`,
 };
 
 export const nav = [

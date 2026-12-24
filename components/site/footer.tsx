@@ -57,7 +57,7 @@ export async function Footer() {
 
         <div>
           <h2 className="font-sans text-sm font-semibold text-honey-400">Contact</h2>
-          <ContactList tone="dark" className="mt-4" compact />
+          <ContactList tone="dark" className="mt-4" compact showDummyEmail />
         </div>
       </Container>
       <div className="border-t border-cream-50/10">

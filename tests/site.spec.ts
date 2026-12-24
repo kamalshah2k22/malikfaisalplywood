@@ -134,12 +134,12 @@ test("category names fit inside their boxes", async ({ page }) => {
   }
 });
 
-test("contact page shows the store on a map with directions", async ({ page }) => {
+test("contact page shows the store on a map", async ({ page }) => {
   await page.goto("/contact");
   await page.getByRole("link", { name: "See the map" }).click();
   await expect(page.locator("#visit")).toBeInViewport();
   await expect(page.locator("#visit iframe")).toHaveAttribute("src", /google\.com\/maps\?q=Malik\+Faisal.*output=embed/);
-  await expect(page.getByRole("link", { name: "Get directions" })).toHaveAttribute("href", /maps\/dir\/.*Malik\+Faisal/);
+  await expect(page.locator("#visit dl")).toContainText("@");
 });
 
 test("building helper suggests a board and pre-fills the form", async ({ page }) => {
@@ -245,6 +245,29 @@ test("phone menu opens, traps focus and closes", async ({ page }) => {
   expect(await page.locator("main").evaluate((e: HTMLElement) => e.inert)).toBe(true);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
+});
+
+test("about film plays only on screen, can be paused, and respects reduced motion", async ({ page }) => {
+  const film = page.locator("main figure video");
+  const paused = () => film.evaluate((v: HTMLVideoElement) => v.paused);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about");
+  await page.locator("main figure").scrollIntoViewIfNeeded();
+  await expect.poll(paused).toBe(false);
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect.poll(paused).toBe(true);
+  await page.locator("main figure").scrollIntoViewIfNeeded();
+  await expect.poll(paused).toBe(false);
+  await page.getByRole("button", { name: "Pause video" }).click();
+  await expect.poll(paused).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await page.locator("main figure").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Play video" })).toBeVisible();
+  await expect(film).toHaveCount(0);
+  await page.getByRole("button", { name: "Play video" }).click();
+  await expect.poll(paused).toBe(false);
 });
 
 test.describe("hero video", () => {

@@ -107,28 +107,10 @@
 @layer components {
   /* Section label with a three-ply rule, the site's recurring motif. */
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--color-honey-700);
-  }
-  .eyebrow::before {
-    content: "";
-    width: 1.75rem;
-    height: 7px;
-    flex: none;
-    background: linear-gradient(
-      to bottom,
-      currentColor 0 1px,
-      transparent 1px 3px,
-      currentColor 3px 4px,
-      transparent 4px 6px,
-      currentColor 6px 7px
-    );
-    opacity: 0.85;
   }
   .eyebrow-light {
     color: var(--color-honey-400);

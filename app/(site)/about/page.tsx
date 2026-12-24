@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { about } from "@/lib/content";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/site/page-header";
 import { ButtonLink, Container } from "@/components/ui/primitives";
-import { PlyEdge } from "@/components/ui/grain";
+import { LoopVideo } from "@/components/ui/loop-video";
 import { ContactList } from "@/components/site/contact-list";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { CtaBand } from "@/components/home/cta-band";
@@ -33,20 +32,23 @@ export default function AboutPage() {
         image="/images/category-marine.webp"
       />
 
+      <WhyChooseUs tone="light" />
+
       <section aria-labelledby="who-title" className="py-16 sm:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
-          <div className="hidden lg:block" aria-hidden="true">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-t-xs">
-              <Image
-                src="/images/hero-house.webp"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 500px, 1px"
-                className="object-cover object-[82%_50%]"
-              />
-            </div>
-            <PlyEdge plies={13} tone="oak" className="block h-6 w-full" />
-          </div>
+        <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <figure>
+            <LoopVideo
+              webm="/video/plywood-making.webm"
+              mp4="/video/plywood-making.mp4"
+              poster="/images/plywood-making.webp"
+              sizes="(min-width: 1024px) 660px, 100vw"
+              label="Thin layers of wood ready to be pressed into one plywood board"
+              className="aspect-[4/3] rounded-sm"
+            />
+            <figcaption className="mt-4 text-muted">
+              How plywood is made: thin layers of wood, glued and pressed together.
+            </figcaption>
+          </figure>
           <div>
             <p className="eyebrow">Who we are</p>
             <h2 id="who-title" className="mt-4 text-[2rem] font-medium sm:text-[2.6rem]">
@@ -144,7 +146,6 @@ export default function AboutPage() {
         </section>
       )}
 
-      <WhyChooseUs />
       <CtaBand />
     </>
   );

@@ -42,6 +42,11 @@ An interim 3D film of a plywood model house is in place: 12 seconds, silent, loo
 - Lighthouse mobile, local: 87 to 92 for performance, 100 for the rest.
 - Reading ease of the page text rose from 79 to 90 (about school grade 3).
 
+## Board helper and About film
+
+- "What are you building?" keeps one height on desktop whichever option is picked, checked from 1024 to 1920 px. No sideways scroll from 320 to 1920 px.
+- About page film: 12 seconds, silent, 525 KB (VP9) or 688 KB (H.264). It loads only when it is about to be seen, stops when off screen, and does not start by itself with reduced motion or data saver. Plays in Chrome, Firefox and WebKit (Mac and iPhone).
+
 ## Not tested
 
 Real phones, a screen reader, a real WhatsApp message, and the admin panel with a database.

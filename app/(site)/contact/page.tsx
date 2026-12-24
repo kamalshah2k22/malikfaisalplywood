@@ -3,10 +3,10 @@ import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { getCatalog } from "@/lib/catalog";
 import { site, telHref, whatsappDisplay, whatsappHref } from "@/lib/site";
-import { ClipboardList, Lightbulb, MapPin, Navigation, Phone, Store } from "lucide-react";
+import { ClipboardList, Lightbulb, Phone, Store } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import { Arrow, Container, SectionHeading, buttonClass } from "@/components/ui/primitives";
+import { Arrow, Container, SectionHeading } from "@/components/ui/primitives";
 import { ContactList } from "@/components/site/contact-list";
 import { InquiryForm, type ProductOption } from "@/components/site/inquiry-form";
 import { PlyEdge } from "@/components/ui/grain";
@@ -159,29 +159,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 eyebrow="Visit the store"
                 title={<span id="visit-title">Find us in {site.address.lines.at(-1)}</span>}
               />
-              <ContactList tone="dark" className="mt-8" />
-              <div className="mt-9 flex flex-wrap gap-3">
-                {site.directionsLink && (
-                  <a
-                    href={site.directionsLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonClass("onDark", "lg", "max-sm:w-full")}
-                  >
-                    <Navigation aria-hidden="true" className="h-5 w-5" /> Get directions
-                  </a>
-                )}
-                {site.mapLink && (
-                  <a
-                    href={site.mapLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonClass("outlineLight", "lg", "max-sm:w-full")}
-                  >
-                    <MapPin aria-hidden="true" className="h-5 w-5" /> Open in Google Maps
-                  </a>
-                )}
-              </div>
+              <ContactList tone="dark" className="mt-8" showDummyEmail />
             </div>
             {site.mapEmbedUrl && (
               <iframe

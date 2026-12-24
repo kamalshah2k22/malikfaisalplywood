@@ -16,10 +16,14 @@ function RowIcon({ label, className }: { label: string; className: string }) {
 export function ContactList({
   tone = "light",
   compact,
+  showDummyEmail,
   className,
 }: {
   tone?: "light" | "dark";
+  /** Leaves out the opening hours. */
   compact?: boolean;
+  /** Shows the dummy email from lib/site.ts until the real one is set. */
+  showDummyEmail?: boolean;
   className?: string;
 }) {
   const rows: Row[] = [
@@ -38,7 +42,7 @@ export function ContactList({
     },
     { label: "Phone", value: site.phone, href: telHref() },
     { label: "WhatsApp", value: whatsappDisplay(), href: whatsappHref(), external: true },
-    { label: "Email", value: site.email ?? (compact ? site.emailPlaceholder : null), href: site.email ? `mailto:${site.email}` : null },
+    { label: "Email", value: site.email ?? (showDummyEmail ? site.emailPlaceholder : null), href: site.email ? `mailto:${site.email}` : null },
     ...(compact ? [] : [{ label: "Hours", value: site.hours } as Row]),
   ];
 

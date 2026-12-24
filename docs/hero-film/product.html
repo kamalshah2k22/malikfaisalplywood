@@ -60,5 +60,27 @@ window.shot=n=>{seed=7+n.length*31;scene=new T.Scene();scene.background=new T.Co
  cam=new T.PerspectiveCamera(f,W/H,.05,60);cam.position.set(...p);cam.lookAt(...l);
  const S=16;for(let i=0;i<S;i++){const a=(i*.7549)%1,b=(i*.5698)%1;k.position.set(-2.2+(a-.5)*1.3,4.2,2.4+(b-.5)*1.3);cam.setViewOffset(W,H,a-.5,b-.5,W,H);r.render(scene,cam);o2.globalAlpha=1/(i+1);o2.drawImage(r.domElement,0,0)}
  return out.toDataURL('image/jpeg',.95).slice(23)};
+// "How plywood is made": a looping film for the About page. frame(t) draws second t of LEN.
+window.LEN=12;let mk=null;
+function makeScene(){seed=11;scene=new T.Scene();scene.background=new T.Color('#1c130c');scene.fog=new T.Fog('#1c130c',6,13);
+ const fl=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:'#4a2f1c',roughness:.8}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+ E.a=F.pale;E.b=F.raw;const steel=new T.MeshStandardMaterial({color:'#8d857b',metalness:.75,roughness:.38}),dark=new T.MeshStandardMaterial({color:'#2b211a',metalness:.4,roughness:.55});
+ const box=(w,h,d,m)=>{const x=new T.Mesh(new T.BoxGeometry(w,h,d),m);x.castShadow=x.receiveShadow=true;scene.add(x);return x};
+ const bed=box(2.05,.12,1.5,dark);bed.position.y=.06;const top=box(2.0,.03,1.45,steel);top.position.y=.135;
+ const press=new T.Group(),pl=box(2.0,.09,1.45,steel),pb=box(1.7,.12,1.15,dark);pl.position.y=.045;pb.position.y=.15;press.add(pl,pb);for(const x of [-.55,.55]){const c=new T.Mesh(new T.CylinderGeometry(.07,.07,3,32),steel);c.position.set(x,1.7,0);c.castShadow=true;press.add(c)}scene.add(press);
+ const board=new T.Group();scene.add(board);const W0=1.7,D0=1.14,TH=.03,layers=[];for(let i=0;i<7;i++){const cross=i%2;const m=cross?sheet('raw','b',TH,D0,W0):sheet(i===6||i===0?'birch':'pale','a',TH,W0,D0);m.userData.r=cross?Math.PI/2:0;board.add(m);layers.push(m)}
+ const pile=new T.Vector3(-2.35,0,-1.15);for(let i=0;i<5;i++){const g=new T.Group();for(let k=0;k<7;k++){const c=k%2;const m=c?sheet('raw','b',TH,D0,W0):sheet(k===6||k===0?'birch':'pale','a',TH,W0,D0);m.rotation.y=c?Math.PI/2:0;m.position.y=TH*(k+.5);g.add(m)}g.position.set(pile.x+(rnd()-.5)*.05,i*(7*TH+.004),pile.z+(rnd()-.5)*.05);g.rotation.y=.25+(rnd()-.5)*.03;scene.add(g)}
+ scene.add(new T.HemisphereLight('#ffe9c8','#3a2414',.8));const k=new T.DirectionalLight('#ffe0b4',3.1);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.5,far:14});k.shadow.bias=-.0004;k.shadow.normalBias=.004;scene.add(k);
+ const e=new T.DirectionalLight('#ffd9a4',1.5);e.position.set(4,1.2,3);scene.add(e);cam=new T.PerspectiveCamera(31,W/H,.05,60);return{press,board,layers,TH,pile,k}}
+const cl=x=>Math.min(1,Math.max(0,x)),io=x=>(x=cl(x),x*x*x*(x*(6*x-15)+10)),seg=(t,a,b)=>io((t-a)/(b-a)),mix=(a,b,x)=>a+(b-a)*x;
+function pose(t){const {press,board,layers,TH,pile}=mk,base=.15;const sq=seg(t,4.5,5.5),up=seg(t,6.1,7.1),go=seg(t,9.0,10.7);
+ layers.forEach((m,i)=>{const a=.15+i*.5,f=cl((t-a)/1.05),e=1-Math.pow(1-f,3.2),y=mix(TH*(i+.5)+i*.15,TH*(i+.5),sq);m.position.y=mix(3.6,y,e);m.rotation.y=m.userData.r+(1-e)*(i%2?-.5:.5);m.rotation.z=(1-e)*.12*(i%2?1:-1)});
+ const gapTop=mix(7*TH+6*.15,7*TH,sq);press.position.y=base+(t<5.5?mix(3.2,gapTop+.004,t<4.5?seg(t,3.6,4.5)*.985:1):mix(7*TH+.004,3.2,up));if(t>=4.5&&t<5.5)press.position.y=base+gapTop+.004+(1-sq)*.045;
+ board.position.set(mix(0,pile.x,go),base+mix(0,5*(7*TH+.004)-base,go)+Math.sin(go*Math.PI)*.55,mix(0,pile.z,go));board.rotation.y=.25*go;
+ const near=seg(t,6.3,8.0)*(1-seg(t,8.3,9.9)),wide=seg(t,8.3,9.9),dr=t/12;
+ const P0=[2.75-.35*dr,1.55,3.15+.1*dr],L0=[0,.62,0],P1=[1.95,.62,1.75],L1=[.42,.2,.2],P2=[.75,1.85,3.9],L2=[-1.75,.62,-.8];const f=(a,b,c,i)=>mix(mix(a[i],c[i],wide),b[i],near);
+ cam.position.set(f(P0,P1,P2,0),f(P0,P1,P2,1),f(P0,P1,P2,2));cam.lookAt(f(L0,L1,L2,0),f(L0,L1,L2,1),f(L0,L1,L2,2))}
+window.frame=(t,q=.9)=>{mk??=makeScene();const S=12;for(let i=0;i<S;i++){const a=(i*.7549)%1,b=(i*.5698)%1;pose(t+i/S/60);mk.k.position.set(-2.2+(a-.5)*1.3,4.6,2.6+(b-.5)*1.3);cam.setViewOffset(W,H,a-.5,b-.5,W,H);r.render(scene,cam);o2.globalAlpha=1/(i+1);o2.drawImage(r.domElement,0,0)}
+ const fade=Math.max(1-cl(t/.5),cl((t-11.4)/.55));if(fade>0){o2.globalAlpha=io(fade);o2.fillStyle='#1c130c';o2.fillRect(0,0,W,H)}return out.toDataURL('image/jpeg',q).slice(23)};
 window.ready=true;
 </script>
